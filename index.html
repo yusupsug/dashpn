@@ -1,0 +1,2611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTOFOLIO PIUTANG NEGARA — KPKNL BALIKPAPAN</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <!-- SheetJS (xlsx) CDN for parsing .xls / .xlsx files -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            kemenkeu: {
+              navy: '#062856',
+              royal: '#0B4F9F',
+              blue: '#1669C9',
+              sky: '#EBF4FF',
+              gold: '#F5B81D',
+              amber: '#D99B00',
+              cream: '#FFFBEB',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #EEF3F9;
+      color: #0F172A;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Institutional Header Banner & Gold Swooshes */
+    .hero-banner {
+      background: linear-gradient(135deg, #041C3E 0%, #062856 48%, #0B4F9F 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-swoosh-left {
+      position: absolute;
+      left: -40px;
+      bottom: -28px;
+      width: 340px;
+      height: 110px;
+      background: linear-gradient(90deg, #D99B00 0%, #F5B81D 60%, rgba(245, 184, 29, 0) 100%);
+      transform: rotate(11deg);
+      opacity: 0.92;
+      pointer-events: none;
+      border-radius: 999px;
+    }
+    .hero-swoosh-right {
+      position: absolute;
+      right: -40px;
+      bottom: -28px;
+      width: 340px;
+      height: 110px;
+      background: linear-gradient(270deg, #D99B00 0%, #F5B81D 60%, rgba(245, 184, 29, 0) 100%);
+      transform: rotate(-11deg);
+      opacity: 0.92;
+      pointer-events: none;
+      border-radius: 999px;
+    }
+    .gold-ribbon {
+      background: linear-gradient(180deg, #FFD34E 0%, #F5B81D 52%, #D99B00 100%);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      clip-path: polygon(3% 0%, 97% 0%, 100% 50%, 97% 100%, 3% 100%, 0% 50%);
+    }
+
+    /* Card Headers matching Kemenkeu Infographic */
+    .section-header-blue {
+      background: linear-gradient(90deg, #062856 0%, #0B4F9F 75%, #1D75D8 100%);
+      position: relative;
+    }
+    .section-header-blue::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: linear-gradient(180deg, #FFD34E 0%, #D99B00 100%);
+    }
+    .section-header-red {
+      background: linear-gradient(90deg, #991B1B 0%, #DC2626 70%, #EF4444 100%);
+      position: relative;
+    }
+    .section-header-red::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: linear-gradient(180deg, #FFD34E 0%, #D99B00 100%);
+    }
+
+    /* KPI Card Header */
+    .kpi-top {
+      background: linear-gradient(135deg, #062856 0%, #0B4F9F 100%);
+    }
+
+    /* Executive Summary Bottom Banner */
+    .exec-banner {
+      background: linear-gradient(135deg, #041C3E 0%, #062856 60%, #0B4F9F 100%);
+    }
+    .exec-gold-tab {
+      background: linear-gradient(135deg, #FFD34E 0%, #F5B81D 55%, #D99B00 100%);
+      clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E2E8F0;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+
+    /* Pulse indicator for Live Excel Sync */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .live-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #10B981;
+      animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* Print Styling for A4 Landscape Ready */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 6mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #dashboard-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-kemenkeu-gold selection:text-kemenkeu-navy">
+
+  <!-- TOP DATABASE & INTERACTIVE FILTER CONTROL BAR -->
+  <div class="no-print sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-700/80 shadow-lg">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      
+      <!-- Left: OneDrive & Excel Database Sync Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-2 bg-slate-800/90 border border-slate-700 rounded-lg px-2.5 py-1.5">
+          <span id="sync-indicator" class="relative flex h-2.5 w-2.5">
+            <span id="sync-indicator-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+          </span>
+          <div class="text-xs leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span id="db-mode-badge" class="text-slate-400 text-[10px] uppercase tracking-wider font-semibold">Brankas Kosong (Siap Unggah)</span>
+              <span id="db-last-sync" class="text-[10px] text-emerald-300 font-mono"></span>
+            </div>
+            <span id="db-source-label" class="font-semibold text-amber-300 truncate max-w-[215px] inline-block">Belum ada file Excel dimuat</span>
+          </div>
+        </div>
+
+        <!-- OneDrive Connection Modal Button -->
+        <button id="btn-onedrive-modal" onclick="openOneDriveModal()" title="Konfigurasi Koneksi Microsoft OneDrive (Folder Lokal & Cloud Share Link)"
+          class="flex items-center gap-1.5 bg-sky-600 hover:bg-sky-500 active:scale-[0.99] text-white text-xs font-semibold px-3 py-2 rounded-lg shadow transition cursor-pointer">
+          <i data-lucide="cloud" class="w-3.5 h-3.5 text-white"></i>
+          <span>Koneksi OneDrive</span>
+        </button>
+
+        <!-- Live File System Access Sync Button -->
+        <button id="btn-live-sync" onclick="connectLiveExcel()" title="Pilih file Excel di Folder OneDrive Lokal untuk auto-sync setiap 3 detik"
+          class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-xs font-semibold px-3 py-2 rounded-lg shadow transition cursor-pointer">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span id="btn-live-sync-text">Live Sync Excel</span>
+        </button>
+
+        <!-- Standard Upload Fallback Button -->
+        <label for="excel-file-input" title="Unggah file .xls atau .xlsx Monas secara manual"
+          class="flex items-center gap-1.5 bg-kemenkeu-royal hover:bg-blue-600 active:scale-[0.99] text-white text-xs font-semibold px-3 py-2 rounded-lg shadow transition cursor-pointer">
+          <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span>Unggah .XLS/.XLSX</span>
+        </label>
+        <input id="excel-file-input" type="file" accept=".xls,.xlsx,.csv" class="hidden" onchange="handleFileUpload(event)" />
+
+        <!-- Direct Download Reference Excel Template Button -->
+        <button onclick="exportDatabaseToXlsx()" title="Unduh template Excel acuan (.xlsx) standar termasuk kolom MATAUANG & SALDO"
+          class="flex items-center gap-1.5 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-200 hover:text-white text-xs font-semibold px-3 py-2 rounded-lg shadow transition cursor-pointer">
+          <i data-lucide="file-down" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span>Unduh Template Excel</span>
+        </button>
+
+        <!-- Clear / Reset Database Button -->
+        <button onclick="openClearDataModal()" title="Kosongkan seluruh data dashboard (mode brankas kosong)"
+          class="flex items-center gap-1.5 bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-semibold px-3 py-2 rounded-lg shadow transition cursor-pointer">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5 text-amber-200"></i>
+          <span>Kosongkan Data</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Filter Pill Bar (Shown when filtered) -->
+    <div id="active-filter-banner" class="hidden bg-amber-500/15 border-t border-amber-500/30 px-4 py-1 text-xs text-amber-200">
+      <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="filter" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span id="active-filter-text">Menampilkan data terfilter</span>
+        </div>
+        <button onclick="resetFilters()" class="underline font-semibold hover:text-white cursor-pointer">Tampilkan Seluruh BKPN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION TOAST -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- MAIN INFOGRAPHIC DASHBOARD CANVAS -->
+  <main id="dashboard-container" class="max-w-[1440px] mx-auto p-3 sm:p-5 space-y-4">
+
+    <!-- 1. INSTITUTIONAL HEADER BANNER -->
+    <header class="hero-banner rounded-2xl shadow-xl border border-blue-900/60 px-4 sm:px-8 py-4 sm:py-5 text-white print-break-avoid">
+      <div class="hero-swoosh-left"></div>
+      <div class="hero-swoosh-right"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-4">
+        <!-- Left Lockup: Kementerian Keuangan RI | DJKN (Matching Reference Lockup) -->
+        <div class="flex flex-col items-center lg:items-start shrink-0">
+          <div class="bg-white/95 backdrop-blur-sm px-4 py-2.5 rounded-2xl shadow-lg border-2 border-amber-400/90 flex items-center gap-3.5">
+            <!-- Official Kementerian Keuangan RI Nagara Dana Rakca Vector Emblem -->
+            <svg viewBox="0 0 220 220" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 drop-shadow-sm" aria-label="Logo Resmi Kementerian Keuangan Republik Indonesia">
+              <polygon points="110,8 208,76 172,196 48,196 12,76" fill="#0B56A4" stroke="#111827" stroke-width="7" stroke-linejoin="round"/>
+              <polygon points="110,16 199,79 166,189 54,189 21,79" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+              <g fill="#F6B21A" stroke="#111827" stroke-width="2" stroke-linejoin="round">
+                <path d="M94,152 C62,152 38,132 34,96 C42,102 48,108 52,114 C44,98 42,82 44,68 C51,76 56,84 59,92 C54,76 54,62 58,50 C64,60 68,70 70,80 C68,66 70,55 75,45 C80,58 82,72 82,88 L96,138 Z"/>
+                <path d="M92,148 C70,145 55,132 52,112 C62,116 70,122 76,130 C68,116 65,103 67,90 C75,98 81,108 85,120 L95,142 Z" fill="#FBBF24"/>
+                <path d="M126,152 C158,152 182,132 186,96 C178,102 172,108 168,114 C176,98 178,82 176,68 C169,76 164,84 161,92 C166,76 166,62 162,50 C156,60 152,70 150,80 C152,66 150,55 145,45 C140,58 138,72 138,88 L124,138 Z"/>
+                <path d="M128,148 C150,145 165,132 168,112 C158,116 150,122 144,130 C152,116 155,103 153,90 C145,98 139,108 135,120 L125,142 Z" fill="#FBBF24"/>
+              </g>
+              <g fill="#F6B21A" stroke="#111827" stroke-width="2">
+                <rect x="99" y="64" width="22" height="86" rx="6"/>
+                <path d="M98,66 C98,54 122,54 122,66 Z"/>
+                <line x1="99" y1="74" x2="121" y2="74"/>
+                <line x1="99" y1="84" x2="121" y2="84"/>
+                <line x1="99" y1="94" x2="121" y2="94"/>
+                <line x1="99" y1="104" x2="121" y2="104"/>
+                <line x1="99" y1="114" x2="121" y2="114"/>
+                <line x1="99" y1="124" x2="121" y2="124"/>
+                <line x1="99" y1="134" x2="121" y2="134"/>
+                <line x1="99" y1="143" x2="121" y2="143"/>
+              </g>
+              <g fill="#F6B21A" stroke="#111827" stroke-width="1.6">
+                <path d="M93,144 C84,116 83,84 89,52" fill="none" stroke="#111827" stroke-width="2"/>
+                <ellipse cx="83" cy="126" rx="4" ry="7" transform="rotate(-35 83 126)"/>
+                <ellipse cx="93" cy="120" rx="4" ry="7" transform="rotate(30 93 120)"/>
+                <ellipse cx="81" cy="108" rx="4" ry="7" transform="rotate(-35 81 108)"/>
+                <ellipse cx="92" cy="102" rx="4" ry="7" transform="rotate(30 92 102)"/>
+                <ellipse cx="81" cy="90" rx="4" ry="7" transform="rotate(-30 81 90)"/>
+                <ellipse cx="92" cy="84" rx="4" ry="7" transform="rotate(28 92 84)"/>
+                <ellipse cx="83" cy="72" rx="4" ry="7" transform="rotate(-25 83 72)"/>
+                <ellipse cx="93" cy="66" rx="4" ry="7" transform="rotate(25 93 66)"/>
+                <ellipse cx="88" cy="52" rx="3.8" ry="7"/>
+              </g>
+              <g stroke="#111827" stroke-width="1.5">
+                <path d="M127,144 C135,116 136,84 132,52" fill="none" stroke="#0B7A3E" stroke-width="2.5"/>
+                <g transform="translate(128,125)">
+                  <circle cx="0" cy="-3" r="5.5" fill="#FFFFFF"/>
+                  <path d="M-6,0 Q0,7 6,0 L4,5 L-4,5 Z" fill="#0B7A3E"/>
+                </g>
+                <g transform="translate(131,107)">
+                  <circle cx="0" cy="-3" r="5.5" fill="#FFFFFF"/>
+                  <path d="M-6,0 Q0,7 6,0 L4,5 L-4,5 Z" fill="#0B7A3E"/>
+                </g>
+                <g transform="translate(133,89)">
+                  <circle cx="0" cy="-3" r="5.5" fill="#FFFFFF"/>
+                  <path d="M-6,0 Q0,7 6,0 L4,5 L-4,5 Z" fill="#0B7A3E"/>
+                </g>
+                <g transform="translate(134,71)">
+                  <circle cx="0" cy="-3" r="5.5" fill="#FFFFFF"/>
+                  <path d="M-6,0 Q0,7 6,0 L4,5 L-4,5 Z" fill="#0B7A3E"/>
+                </g>
+                <g transform="translate(134,54)">
+                  <circle cx="0" cy="-3" r="5" fill="#FFFFFF"/>
+                  <path d="M-5,0 Q0,6 5,0 L3.5,4.5 L-3.5,4.5 Z" fill="#0B7A3E"/>
+                </g>
+              </g>
+              <rect x="86" y="148" width="48" height="9" rx="3" fill="#F6B21A" stroke="#111827" stroke-width="2"/>
+              <path d="M56,158 C78,164 142,164 164,158 L169,174 C144,182 76,182 51,174 Z" fill="#FFFFFF" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+              <text x="110" y="173" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="10.2" fill="#111827" letter-spacing="0.4">NAGARA DANA RAKÇA</text>
+            </svg>
+
+            <!-- Crisp Vertical Divider Line -->
+            <div class="w-[1.5px] h-10 bg-slate-400/80 rounded-full shrink-0"></div>
+
+            <!-- Official DJKN Gold & Green Ribbon Mark + Green 'djkn' Wordmark -->
+            <svg viewBox="0 0 250 92" class="h-10 sm:h-11 w-auto shrink-0" aria-label="Logo Resmi DJKN">
+              <defs>
+                <linearGradient id="djknGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FBBF24"/>
+                  <stop offset="70%" stop-color="#F59E0B"/>
+                  <stop offset="100%" stop-color="#B45309"/>
+                </linearGradient>
+                <linearGradient id="djknGreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#059669"/>
+                  <stop offset="65%" stop-color="#047857"/>
+                  <stop offset="100%" stop-color="#064E3B"/>
+                </linearGradient>
+              </defs>
+              <path d="M12,34 C12,25 18,19 26,15 L44,6 C49,4 54,7 54,13 L54,27 C54,32 50,36 45,39 L24,50 C16,54 12,60 12,68 L12,34 Z" fill="url(#djknGoldGrad)"/>
+              <path d="M12,56 C12,64 17,70 25,74 L34,79 C38,81 42,78 42,73 L42,57 C42,52 38,49 33,47 L22,43 C15,41 12,48 12,56 Z" fill="#D97706"/>
+              <path d="M84,58 C84,67 78,73 70,77 L52,86 C47,88 42,85 42,79 L42,65 C42,60 46,56 51,53 L72,42 C80,38 84,32 84,24 L84,58 Z" fill="url(#djknGreenGrad)"/>
+              <path d="M84,36 C84,28 79,22 71,18 L62,13 C58,11 54,14 54,19 L54,35 C54,40 58,43 63,45 L74,49 C81,51 84,44 84,36 Z" fill="#065F46"/>
+              <text x="100" y="68" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="60" fill="#047857" letter-spacing="-2">djkn</text>
+            </svg>
+          </div>
+          <div class="text-[10px] font-bold tracking-wider text-amber-200 uppercase mt-1.5 text-center lg:text-left drop-shadow">
+            Kementerian Keuangan RI &bull; DJKN
+          </div>
+        </div>
+
+        <!-- Center Title & Gold Ribbon -->
+        <div class="text-center flex-1 max-w-2xl">
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-[34px] tracking-tight text-white drop-shadow">
+            PORTOFOLIO PIUTANG NEGARA
+          </h1>
+          <div class="gold-ribbon inline-block px-8 sm:px-14 py-1.5 my-1.5">
+            <span class="font-display font-extrabold text-lg sm:text-2xl tracking-wider text-[#062856]">
+              KPKNL BALIKPAPAN
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-bold text-blue-100 mt-1">
+            <span id="header-bkpn-badge" class="bg-white/15 backdrop-blur-sm border border-white/25 px-3 py-0.5 rounded-full text-amber-300">
+              0 BKPN Aktif
+            </span>
+            <span class="text-amber-400">|</span>
+            <span id="header-date-text">Belum Ada Data Dimuat</span>
+          </div>
+        </div>
+
+        <!-- Right Corner: Official KPKNL Balikpapan (TAKA Deer Emblem) -->
+        <div class="flex flex-col items-center lg:items-end shrink-0">
+          <div class="bg-white/95 backdrop-blur-sm px-3.5 py-2 rounded-2xl shadow-lg border-2 border-amber-400/90 flex items-center gap-2.5">
+            <!-- Stylized Cyan-Blue-Purple Leaping Deer TAKA Vector Emblem -->
+            <svg viewBox="0 0 180 215" class="w-11 h-12 sm:w-12 sm:h-14 shrink-0 drop-shadow-sm" aria-label="Logo Resmi KPKNL Balikpapan TAKA">
+              <defs>
+                <linearGradient id="takaDeerGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+                  <stop offset="0%" stop-color="#38BDF8"/>
+                  <stop offset="45%" stop-color="#3B82F6"/>
+                  <stop offset="100%" stop-color="#7C3AED"/>
+                </linearGradient>
+                <linearGradient id="takaAntlerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#22D3EE"/>
+                  <stop offset="60%" stop-color="#38BDF8"/>
+                  <stop offset="100%" stop-color="#8B5CF6"/>
+                </linearGradient>
+              </defs>
+              <!-- Antlers (Tanduk Rusa) -->
+              <path d="M124,44 C104,40 86,26 83,6 C83,3 87,2 88,5 C91,18 102,28 116,33 C112,24 111,15 113,8 C114,5 118,5 118,9 C117,17 120,25 127,31 C134,27 141,20 144,11 C145,8 149,9 148,13 C145,25 137,35 127,40 Z" fill="url(#takaAntlerGrad)"/>
+              <path d="M106,24 C101,19 99,13 100,8 C101,5 104,6 104,9 C104,14 106,19 111,23 Z" fill="#8B5CF6"/>
+              <!-- Head, Ear & Snout -->
+              <path d="M126,38 C134,42 142,48 153,50 C163,52 169,55 168,61 C167,67 160,69 150,70 C141,71 135,75 130,72 C125,69 124,61 124,54 C118,55 111,53 107,47 C105,44 107,41 111,41 C116,41 121,42 126,38 Z M115,46 C117,49 121,50 124,49 C122,46 118,45 115,46 Z" fill="url(#takaDeerGrad)"/>
+              <!-- Neck & Calligraphic TAKA Body Ribbons -->
+              <path d="M125,58 C120,70 119,86 125,102 C131,116 139,126 144,134 L138,139 C130,130 120,118 114,102 C109,87 111,68 119,55 Z" fill="url(#takaDeerGrad)"/>
+              <path d="M137,71 C134,84 137,98 144,112 C148,121 151,129 148,137 L142,135 C144,128 141,120 137,111 C130,98 128,84 131,71 Z" fill="#7C3AED"/>
+              <!-- Stylized 'TAKA' Calligraphic Torso & Hindquarters -->
+              <path d="M107,84 C112,98 114,115 111,132 C108,144 98,150 86,151 C72,152 60,159 50,170 C36,184 22,198 7,209 C3,212 0,208 3,204 C16,190 29,175 43,161 C54,150 68,143 84,142 C94,141 101,136 103,127 C105,113 103,99 99,87 Z" fill="url(#takaDeerGrad)"/>
+              <!-- Crossbar 'A' & 'K' Strokes inside Torso -->
+              <path d="M98,96 C86,105 76,118 71,134 C68,144 63,154 55,162 L49,157 C56,149 61,140 64,130 C69,113 80,99 93,90 Z" fill="#2563EB"/>
+              <path d="M74,126 C84,124 96,125 106,129 L104,135 C94,132 84,131 73,133 Z" fill="#38BDF8"/>
+              <path d="M112,115 C119,112 127,108 134,103 L138,109 C130,115 121,119 112,122 Z" fill="#7C3AED"/>
+              <!-- Tail & Left Hind Leg -->
+              <path d="M56,127 C46,125 38,118 36,108 C35,104 40,103 42,107 C45,114 51,118 59,119 C64,113 71,109 79,107 L77,114 C65,118 56,128 52,141 C47,157 41,173 32,188 L26,184 C34,170 40,155 45,139 C47,134 51,130 56,127 Z" fill="#22D3EE"/>
+              <!-- Second Hind Leg Kick -->
+              <path d="M87,150 C77,164 64,178 49,190 C42,195 35,200 28,204 C24,206 22,202 25,199 C32,193 39,187 46,181 C59,170 70,158 79,146 Z" fill="#7C3AED"/>
+              <!-- Front Leaping Forelegs -->
+              <path d="M142,124 C153,123 164,125 173,131 C176,133 177,138 175,143 C172,152 167,161 160,169 C157,172 153,169 155,165 C160,157 164,149 167,140 C160,136 151,134 141,135 Z" fill="#8B5CF6"/>
+              <path d="M128,132 C139,133 149,137 157,144 C160,147 160,152 158,156 C153,165 147,173 139,180 C136,183 132,179 135,176 C141,168 146,160 150,152 C143,146 135,143 126,142 Z" fill="#3B82F6"/>
+            </svg>
+            <div class="leading-tight text-left pr-1">
+              <div class="font-display font-extrabold text-xs sm:text-sm text-[#062856] tracking-wide">KPKNL BALIKPAPAN</div>
+              <div class="text-[10px] font-bold text-blue-700 tracking-wider uppercase">KANWIL DJKN KALTIMTARA</div>
+              <div class="inline-block mt-0.5 text-[9px] font-extrabold px-1.5 py-0.2 rounded bg-gradient-to-r from-sky-100 to-purple-100 text-indigo-800 border border-indigo-200">
+                TAKA &bull; Tangguh &amp; Akuntabel
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. ROW 1: 5 KPI SUMMARY CARDS -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 print-break-avoid">
+      <!-- KPI 1: Total BKPN -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden hover:shadow-lg transition">
+        <div class="kpi-top px-4 py-2 flex items-center gap-2.5 text-white">
+          <div class="w-7 h-7 rounded-lg bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300">
+            <i data-lucide="folder-open" class="w-4 h-4"></i>
+          </div>
+          <span class="font-bold text-xs sm:text-sm tracking-wide">Total BKPN</span>
+        </div>
+        <div class="p-4 flex items-baseline justify-between">
+          <div>
+            <div class="flex items-baseline gap-2">
+              <span id="kpi-total-bkpn" class="font-display font-extrabold text-2xl sm:text-3xl text-kemenkeu-navy">73</span>
+              <span class="text-xs font-bold text-slate-600">BKPN Aktif</span>
+            </div>
+            <p id="kpi-bkpn-sub" class="text-[11px] text-slate-500 mt-1">74 rincian mata uang (1 BKPN valas)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI 2: Outstanding Rupiah -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden hover:shadow-lg transition">
+        <div class="kpi-top px-4 py-2 flex items-center gap-2.5 text-white">
+          <div class="w-7 h-7 rounded-lg bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300">
+            <i data-lucide="coins" class="w-4 h-4"></i>
+          </div>
+          <span class="font-bold text-xs sm:text-sm tracking-wide">Outstanding Rupiah</span>
+        </div>
+        <div class="p-4">
+          <div id="kpi-saldo-rp-short" class="font-display font-extrabold text-2xl sm:text-[26px] text-kemenkeu-navy leading-tight">
+            Rp151,15 Miliar
+          </div>
+          <p id="kpi-saldo-rp-exact" class="text-[11px] font-semibold text-emerald-700 mt-1 truncate" title="Saldo Persis Rupiah">
+            Rp151.148.926.153,80
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI 3: Outstanding USD -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden hover:shadow-lg transition">
+        <div class="kpi-top px-4 py-2 flex items-center gap-2.5 text-white">
+          <div class="w-7 h-7 rounded-lg bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+          </div>
+          <span class="font-bold text-xs sm:text-sm tracking-wide">Outstanding USD</span>
+        </div>
+        <div class="p-4">
+          <div id="kpi-saldo-usd-short" class="font-display font-extrabold text-2xl sm:text-[26px] text-kemenkeu-navy leading-tight">
+            USD 1,61 Juta
+          </div>
+          <p id="kpi-saldo-usd-exact" class="text-[11px] font-semibold text-blue-700 mt-1 truncate">
+            USD 1.612.593,39 (1 BKPN Valas)
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI 4: Penyerah Piutang -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden hover:shadow-lg transition">
+        <div class="kpi-top px-4 py-2 flex items-center gap-2.5 text-white">
+          <div class="w-7 h-7 rounded-lg bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300">
+            <i data-lucide="landmark" class="w-4 h-4"></i>
+          </div>
+          <span class="font-bold text-xs sm:text-sm tracking-wide">Penyerah Piutang</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-total-kreditur" class="font-display font-extrabold text-2xl sm:text-3xl text-kemenkeu-navy">9</span>
+            <span class="text-sm font-bold text-slate-700">Instansi</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">K/L, Pemda, BLUD &amp; BPJS TK</p>
+        </div>
+      </div>
+
+      <!-- KPI 5: Tahap Dominan -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden hover:shadow-lg transition">
+        <div class="kpi-top px-4 py-2 flex items-center justify-between gap-1 text-white">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300">
+              <i data-lucide="scale" class="w-4 h-4"></i>
+            </div>
+            <span class="font-bold text-xs sm:text-sm tracking-wide">Tahap Dominan</span>
+          </div>
+          <button id="btn-toggle-tahap-mode" onclick="toggleTahapMode()" title="Ganti tampilan detail Monas vs kelompok ringkasan"
+            class="no-print text-[10px] bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded font-semibold text-amber-300 cursor-pointer">
+            Detail
+          </button>
+        </div>
+        <div class="p-3.5">
+          <div id="kpi-tahap-dominan" class="font-display font-extrabold text-base sm:text-lg text-kemenkeu-navy leading-snug">
+            LAP SP 49 BKPN (67,1%)
+          </div>
+          <p id="kpi-tahap-sub" class="text-[11px] text-slate-500 mt-0.5 truncate">
+            Lap. Pemberitahuan SP (13.03)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ROW 2: KOMPOSISI PORTOFOLIO (4 DONUTS) + TOP 5 DEBITUR -->
+    <section class="grid grid-cols-1 xl:grid-cols-12 gap-4 print-break-avoid">
+      
+      <!-- Left 9 Columns: Komposisi Portofolio -->
+      <div class="xl:col-span-9 bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden flex flex-col">
+        <div class="section-header-blue px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-white">
+          <div class="flex items-center gap-2">
+            <i data-lucide="pie-chart" class="w-4 h-4 text-amber-300"></i>
+            <h2 class="font-display font-extrabold text-sm sm:text-base tracking-wide uppercase">KOMPOSISI PORTOFOLIO</h2>
+          </div>
+          <span class="text-[11px] text-blue-100 font-medium">Klik segmen grafik untuk memfilter dashboard</span>
+        </div>
+
+        <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 flex-1 items-stretch">
+          
+          <!-- Chart A: Umur Piutang (Jumlah BKPN) -->
+          <div class="bg-slate-50/80 rounded-xl border border-slate-200/80 p-3 flex flex-col justify-between">
+            <h3 class="font-display font-bold text-xs sm:text-[13px] text-center text-kemenkeu-navy mb-2">
+              A. Umur Piutang<br/><span class="text-slate-600 font-semibold">(Jumlah BKPN)</span>
+            </h3>
+            <div class="relative w-36 h-36 mx-auto my-1">
+              <canvas id="chartUmurBkpn"></canvas>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span id="center-umur-bkpn" class="font-display font-extrabold text-lg text-kemenkeu-navy leading-none">73</span>
+                <span class="text-[10px] font-bold text-slate-500 mt-0.5">BKPN</span>
+              </div>
+            </div>
+            <div id="legend-umur-bkpn" class="mt-2.5 space-y-1.5 text-[11px]"></div>
+          </div>
+
+          <!-- Chart B: Umur Piutang (Outstanding Rp) -->
+          <div class="bg-slate-50/80 rounded-xl border border-slate-200/80 p-3 flex flex-col justify-between">
+            <h3 class="font-display font-bold text-xs sm:text-[13px] text-center text-kemenkeu-navy mb-2">
+              B. Umur Piutang<br/><span class="text-slate-600 font-semibold">(Outstanding Rp)</span>
+            </h3>
+            <div class="relative w-36 h-36 mx-auto my-1">
+              <canvas id="chartUmurSaldo"></canvas>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-2">
+                <span id="center-umur-saldo" class="font-display font-extrabold text-xs text-kemenkeu-navy leading-tight">Rp151,15 M</span>
+              </div>
+            </div>
+            <div id="legend-umur-saldo" class="mt-2.5 space-y-1.5 text-[11px]"></div>
+          </div>
+
+          <!-- Chart C: Tahap Pengurusan -->
+          <div class="bg-slate-50/80 rounded-xl border border-slate-200/80 p-3 flex flex-col justify-between">
+            <h3 class="font-display font-bold text-xs sm:text-[13px] text-center text-kemenkeu-navy mb-2">
+              C. Tahap Pengurusan<br/><span class="text-slate-600 font-semibold">(Proporsi BKPN)</span>
+            </h3>
+            <div class="relative w-36 h-36 mx-auto my-1">
+              <canvas id="chartTahap"></canvas>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span id="center-tahap-bkpn" class="font-display font-extrabold text-lg text-kemenkeu-navy leading-none">73</span>
+                <span class="text-[10px] font-bold text-slate-500 mt-0.5">BKPN</span>
+              </div>
+            </div>
+            <div id="legend-tahap" class="mt-2.5 space-y-1.5 text-[11px]"></div>
+          </div>
+
+          <!-- Chart D: Komposisi Penyerah Piutang / Kategori Utang Switcher -->
+          <div class="bg-slate-50/80 rounded-xl border border-slate-200/80 p-3 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <h3 id="chart-d-title" class="font-display font-bold text-xs sm:text-[13px] text-center text-kemenkeu-navy flex-1">
+                D. Komposisi Penyerah<br/><span class="text-slate-600 font-semibold">(Outstanding Rp &amp; USD)</span>
+              </h3>
+              <button onclick="toggleChartDMode()" title="Beralih antara Komposisi Penyerah Piutang & Kategori Besaran Utang"
+                class="no-print bg-blue-100 hover:bg-blue-200 text-kemenkeu-navy text-[10px] font-bold px-1.5 py-0.5 rounded cursor-pointer shrink-0">
+                Ganti
+              </button>
+            </div>
+            <div class="relative w-36 h-36 mx-auto my-1">
+              <canvas id="chartKomposisiD"></canvas>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-2">
+                <span id="center-komposisi-d" class="font-display font-extrabold text-xs text-kemenkeu-navy leading-tight">Rp151,15 M</span>
+              </div>
+            </div>
+            <div id="legend-komposisi-d" class="mt-2.5 space-y-1.5 text-[11px]"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right 3 Columns: Top 5 Debitur Berdasarkan Outstanding -->
+      <div class="xl:col-span-3 bg-gradient-to-b from-amber-50 via-amber-100/70 to-amber-50 rounded-2xl shadow-md border-2 border-amber-400/80 overflow-hidden flex flex-col">
+        <div class="section-header-blue px-4 py-2.5 flex items-center gap-2.5 text-white">
+          <div class="w-7 h-7 rounded-lg bg-amber-400/20 border border-amber-300/50 flex items-center justify-center text-amber-300 shrink-0">
+            <i data-lucide="trophy" class="w-4 h-4"></i>
+          </div>
+          <div class="leading-tight">
+            <h2 class="font-display font-extrabold text-xs sm:text-sm tracking-wide uppercase">TOP 5 DEBITUR</h2>
+            <p class="text-[10px] text-amber-200 font-semibold uppercase tracking-wider">Berdasarkan Outstanding</p>
+          </div>
+        </div>
+        <div id="top5-debitur-list" class="p-3 space-y-2.5 flex-1 flex flex-col justify-between"></div>
+      </div>
+    </section>
+
+    <!-- 4. ROW 3: OUTSTANDING PER PENYERAH PIUTANG + INSIGHT UTAMA + FOKUS PENGURUSAN -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 print-break-avoid">
+      
+      <!-- Left 4 Columns: Outstanding per Penyerah Piutang -->
+      <div class="lg:col-span-4 bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden flex flex-col">
+        <div class="section-header-blue px-5 py-2.5 flex items-center justify-between text-white">
+          <div class="flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-300"></i>
+            <h2 class="font-display font-extrabold text-xs sm:text-sm tracking-wide uppercase">OUTSTANDING PER PENYERAH PIUTANG</h2>
+          </div>
+          <button onclick="openTableModal('penyerah')" class="no-print text-[10px] bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded font-semibold text-amber-300 cursor-pointer">
+            Tabel
+          </button>
+        </div>
+        <div class="p-3.5 flex-1 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase px-1.5 pb-1 border-b border-slate-100">
+            <span>Penyerah Piutang (Jumlah BKPN)</span>
+            <span>Outstanding Rp</span>
+          </div>
+          <div id="penyerah-bars-container" class="space-y-1.5 my-1.5 flex-1 flex flex-col justify-between"></div>
+        </div>
+      </div>
+
+      <!-- Middle 4 Columns: Insight Utama -->
+      <div class="lg:col-span-4 bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden flex flex-col">
+        <div class="section-header-blue px-5 py-2.5 flex items-center gap-2 text-white">
+          <i data-lucide="lightbulb" class="w-4 h-4 text-amber-300"></i>
+          <h2 class="font-display font-extrabold text-xs sm:text-sm tracking-wide uppercase">INSIGHT UTAMA</h2>
+        </div>
+        <div id="insights-container" class="p-3.5 space-y-2 flex-1 flex flex-col justify-between"></div>
+      </div>
+
+      <!-- Right 4 Columns: Fokus Pengurusan Tahun Berikutnya -->
+      <div class="lg:col-span-4 bg-gradient-to-b from-amber-50/90 to-orange-50/60 rounded-2xl shadow-md border border-amber-300/90 overflow-hidden flex flex-col">
+        <div class="section-header-red px-5 py-2.5 flex items-center gap-2 text-white">
+          <i data-lucide="target" class="w-4 h-4 text-amber-300"></i>
+          <h2 id="fokus-title" class="font-display font-extrabold text-xs sm:text-sm tracking-wide uppercase">FOKUS PENGURUSAN 2027</h2>
+        </div>
+        <div id="prioritas-container" class="p-3.5 space-y-2 flex-1 flex flex-col justify-between"></div>
+      </div>
+    </section>
+
+    <!-- 5. ROW 4: KESIMPULAN EKSEKUTIF BANNER -->
+    <footer class="exec-banner rounded-2xl shadow-xl border border-blue-900/70 overflow-hidden text-white print-break-avoid">
+      <div class="flex flex-col md:flex-row items-stretch">
+        <!-- Gold Left Tab -->
+        <div class="exec-gold-tab px-6 py-4 flex items-center justify-center md:justify-start gap-3 shrink-0 md:w-64">
+          <div class="w-10 h-10 rounded-xl bg-kemenkeu-navy/15 border border-kemenkeu-navy/25 flex items-center justify-center text-kemenkeu-navy shrink-0">
+            <i data-lucide="file-check-2" class="w-6 h-6"></i>
+          </div>
+          <div class="font-display font-extrabold text-base sm:text-lg text-[#062856] leading-tight uppercase">
+            KESIMPULAN<br/>EKSEKUTIF
+          </div>
+        </div>
+        <!-- Narrative Summary -->
+        <div class="p-4 sm:px-6 sm:py-4 flex-1 flex items-center">
+          <p id="executive-summary-text" class="text-xs sm:text-[13px] text-blue-50 leading-relaxed font-normal"></p>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- MODAL: KONEKSI MICROSOFT ONEDRIVE (LOKAL & CLOUD SHARE LINK) -->
+  <div id="onedrive-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
+      <!-- Header -->
+      <div class="section-header-blue px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-sky-400/20 border border-sky-300/40 flex items-center justify-center text-sky-200">
+            <i data-lucide="cloud" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-base uppercase tracking-wide">Koneksi Database Microsoft OneDrive</h3>
+            <p class="text-xs text-blue-100">Sinkronisasi Aplikasi ASPX/HTML &amp; Database Excel Monas di OneDrive Kemenkeu / SharePoint</p>
+          </div>
+        </div>
+        <button onclick="closeOneDriveModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs">
+        
+        <!-- Mode 1: Folder Sinkronisasi OneDrive Lokal -->
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-display font-extrabold flex items-center justify-center shrink-0">1</span>
+              <div>
+                <h4 class="font-display font-bold text-sm text-emerald-950">Mode 1: Folder Sinkronisasi OneDrive Lokal (Direkomendasikan)</h4>
+                <p class="text-[11px] text-emerald-800">Simpan file <code class="font-mono">index.aspx</code> ini dan file Excel Monas di dalam folder <strong>OneDrive - Kementerian Keuangan</strong> pada komputer Anda.</p>
+              </div>
+            </div>
+            <button onclick="closeOneDriveModal(); connectLiveExcel();"
+              class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="folder-sync" class="w-4 h-4"></i>
+              <span>Hubungkan File OneDrive Lokal</span>
+            </button>
+          </div>
+          <div class="bg-white/90 rounded-lg p-3 border border-emerald-200/80 text-[11px] text-slate-700 space-y-1">
+            <p><strong>Cara Kerja:</strong> Klik tombol di atas lalu pilih file <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-emerald-800">Monas per 30 NOVEMBER 2026.xls</code> di folder OneDrive Anda. Setiap kali file Excel diedit melalui Excel Desktop atau Excel Online dan tersinkronisasi oleh OneDrive, dashboard otomatis memperbarui seluruh angka &amp; grafik setiap <strong>3 detik</strong>.</p>
+            <div class="pt-2 flex flex-wrap items-center gap-2">
+              <label for="od-relative-filename" class="font-semibold text-slate-700">Nama File Excel Sejajar (Auto-Detect SharePoint):</label>
+              <input id="od-relative-filename" type="text" placeholder="Monas per 30 NOVEMBER 2026.xls"
+                class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-mono w-64 focus:outline-none focus:border-emerald-500" />
+              <button onclick="saveRelativeFilenameSetting()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-3 py-1 rounded-lg cursor-pointer">
+                Simpan &amp; Cek
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 2: Tautan Berbagi OneDrive / SharePoint Cloud -->
+        <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-display font-extrabold flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h4 class="font-display font-bold text-sm text-sky-950">Mode 2: Tautan Berbagi OneDrive / SharePoint Cloud Link</h4>
+              <p class="text-[11px] text-sky-800">Tempel tautan berbagi (*Anyone with the link* / *Direct Download* / *Microsoft Graph URL*) dari file Excel di OneDrive Web atau SharePoint.</p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 bg-white/90 p-3.5 rounded-lg border border-sky-200/80">
+            <div>
+              <label for="od-cloud-url" class="block font-bold text-slate-700 mb-1">URL Tautan Berbagi OneDrive / SharePoint (.xls / .xlsx):</label>
+              <input id="od-cloud-url" type="url" placeholder="https://1drv.ms/x/s!... atau https://...-my.sharepoint.com/:x:/g/personal/..."
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:border-sky-500" />
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <label for="od-refresh-interval" class="font-semibold text-slate-700">Interval Auto-Refresh Cloud:</label>
+                <select id="od-refresh-interval" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800">
+                  <option value="0">Manual saja</option>
+                  <option value="15000">Setiap 15 detik</option>
+                  <option value="30000" selected>Setiap 30 detik</option>
+                  <option value="60000">Setiap 60 detik</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button onclick="disconnectOneDriveCloud()" id="btn-od-disconnect"
+                  class="hidden bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+                  Putuskan Tautan
+                </button>
+                <button onclick="connectOneDriveCloudLink()"
+                  class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-4 py-1.5 rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                  <span>Hubungkan &amp; Sinkronkan Cloud</span>
+                </button>
+              </div>
+            </div>
+            <p class="text-[10px] text-slate-500 leading-relaxed">
+              <strong>Catatan SharePoint ASPX:</strong> Saat file <code class="bg-slate-100 px-1 rounded">index.aspx</code> dan file Excel diunggah ke folder *Document Library* SharePoint yang sama, aplikasi otomatis mendeteksi dan memuat file Excel sejajar secara langsung.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mode 3: Inisialisasi / Ekspor Database Excel ke Folder OneDrive -->
+        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 font-display font-extrabold flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h4 class="font-display font-bold text-sm text-amber-950">Ekspor / Simpan Database Excel (.XLSX) ke Folder OneDrive</h4>
+              <p class="text-[11px] text-amber-900">Unduh file database standar Monas (<code class="font-mono">Task-Overview</code>) berisi seluruh data aktif saat ini untuk disimpan ke OneDrive.</p>
+            </div>
+          </div>
+          <button onclick="exportDatabaseToXlsx()"
+            class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-3.5 py-2 rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="file-down" class="w-4 h-4"></i>
+            <span>Unduh Database .XLSX</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RINCIAN PENYERAH PIUTANG & DAFTAR LENGKAP BKPN -->
+  <div id="data-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-6xl max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="section-header-blue px-6 py-3.5 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="database" class="w-5 h-5 text-amber-300"></i>
+          <div>
+            <h3 class="font-display font-extrabold text-base uppercase">Rincian Portofolio Piutang Negara KPKNL Balikpapan</h3>
+            <p id="modal-subtitle" class="text-xs text-blue-100">Sumber Data: Monas per 30 November 2026</p>
+          </div>
+        </div>
+        <button onclick="closeTableModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Tabs & Export -->
+      <div class="bg-slate-100 px-6 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button id="tab-btn-penyerah" onclick="switchModalTab('penyerah')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-kemenkeu-navy text-white">
+            Rekap Penyerah Piutang (9 Instansi)
+          </button>
+          <button id="tab-btn-bkpn" onclick="switchModalTab('bkpn')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-white text-slate-700 border border-slate-300">
+            Daftar Rincian BKPN (<span id="modal-bkpn-count">73</span>)
+          </button>
+          <button id="tab-btn-besaran" onclick="switchModalTab('besaran')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-white text-slate-700 border border-slate-300">
+            Kategori Besaran Utang
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportDatabaseToXlsx()"
+            class="flex items-center gap-1.5 bg-kemenkeu-royal hover:bg-blue-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm cursor-pointer">
+            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span>Ekspor .XLSX</span>
+          </button>
+          <button onclick="exportFilteredCSV()"
+            class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Ekspor CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1">
+        <!-- Tab 1: Rekap Penyerah Piutang -->
+        <div id="modal-panel-penyerah" class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-kemenkeu-navy text-white">
+                <th class="py-2.5 px-3 rounded-tl-lg">No</th>
+                <th class="py-2.5 px-3">Nama Penyerah Piutang</th>
+                <th class="py-2.5 px-3 text-center">Jumlah BKPN</th>
+                <th class="py-2.5 px-3 text-right">Outstanding (Rp)</th>
+                <th class="py-2.5 px-3 text-right">Outstanding (USD)</th>
+                <th class="py-2.5 px-3 text-right rounded-tr-lg">Kontribusi Rp</th>
+              </tr>
+            </thead>
+            <tbody id="modal-tbody-penyerah" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+
+        <!-- Tab 2: Daftar Rincian BKPN -->
+        <div id="modal-panel-bkpn" class="hidden overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-kemenkeu-navy text-white">
+                <th class="py-2.5 px-2.5 rounded-tl-lg">No</th>
+                <th class="py-2.5 px-2.5">No. Register</th>
+                <th class="py-2.5 px-2.5">Nama Debitur</th>
+                <th class="py-2.5 px-2.5">Penyerah Piutang</th>
+                <th class="py-2.5 px-2.5">Tgl SP3N</th>
+                <th class="py-2.5 px-2.5">Umur</th>
+                <th class="py-2.5 px-2.5">Tahap Pengurusan Terakhir</th>
+                <th class="py-2.5 px-2.5 text-right">Outstanding (Rp)</th>
+                <th class="py-2.5 px-2.5 text-right rounded-tr-lg">Outstanding (USD)</th>
+              </tr>
+            </thead>
+            <tbody id="modal-tbody-bkpn" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+
+        <!-- Tab 3: Kategori Besaran Utang -->
+        <div id="modal-panel-besaran" class="hidden overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-kemenkeu-navy text-white">
+                <th class="py-2.5 px-3 rounded-tl-lg">Kategori Besaran Utang</th>
+                <th class="py-2.5 px-3 text-center">Jumlah BKPN</th>
+                <th class="py-2.5 px-3 text-center">Proporsi BKPN</th>
+                <th class="py-2.5 px-3 text-right">Outstanding (Rp)</th>
+                <th class="py-2.5 px-3 text-right">Outstanding (USD)</th>
+                <th class="py-2.5 px-3 text-right rounded-tr-lg">Proporsi Nilai Rp</th>
+              </tr>
+            </thead>
+            <tbody id="modal-tbody-besaran" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI KOSONGKAN DATA -->
+  <div id="clear-data-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="section-header-red px-5 py-3.5 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-300"></i>
+          <h3 class="font-display font-extrabold text-sm uppercase tracking-wide">Konfirmasi Kosongkan Data</h3>
+        </div>
+        <button onclick="closeClearDataModal()" class="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs text-slate-700">
+        <p class="leading-relaxed">
+          Apakah Anda yakin ingin mengosongkan seluruh data BKPN dari tampilan dashboard? Tindakan ini akan memutus koneksi <em>Live Sync</em> aktif dan mengatur seluruh indikator menjadi <strong>0</strong> hingga Anda mengunggah file Excel baru.
+        </p>
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button onclick="closeClearDataModal()" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold px-3.5 py-2 rounded-lg cursor-pointer">
+            Batal
+          </button>
+          <button onclick="confirmClearAllData()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-4 py-2 rounded-lg shadow-sm cursor-pointer">
+            Ya, Kosongkan Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ZERO-DATA MODE (EMPTY INITIAL DATABASE FOR SECURE SHARING)
+    // =========================================================================
+    const INITIAL_MONAS_DATA = [];
+
+    // =========================================================================
+    // 2. GLOBAL APPLICATION STATE
+    // =========================================================================
+    let rawRecords = [];
+    let activeDataset = [];
+    let filteredBkpnList = [];
+    let tahapMode = 'detail';     // 'detail' (9 Monas stages) | 'group' (4 summary buckets)
+    let chartDMode = 'penyerah';  // 'penyerah' | 'besaran'
+    let currentModalTab = 'penyerah';
+    let charts = {
+      umurBkpn: null,
+      umurSaldo: null,
+      tahap: null,
+      komposisiD: null
+    };
+
+    // File System Access Live Sync & OneDrive Integration State
+    let liveFileHandle = null;
+    let liveLastModified = 0;
+    let livePollInterval = null;
+    let cloudPollInterval = null;
+
+    const STORAGE_KEYS = {
+      cloudUrl: 'kpknl_bpp_od_cloud_url',
+      cloudInterval: 'kpknl_bpp_od_cloud_interval',
+      relFilename: 'kpknl_bpp_od_rel_filename'
+    };
+
+    function updateDatabaseStatusBadge(modeLabel, fileName, isLive = false) {
+      document.getElementById('db-mode-badge').textContent = modeLabel;
+      document.getElementById('db-source-label').textContent = fileName;
+      const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('db-last-sync').textContent = `• ${nowStr}`;
+      const ind = document.getElementById('sync-indicator');
+      if (isLive) {
+        ind.classList.add('live-dot');
+      } else {
+        ind.classList.remove('live-dot');
+      }
+    }
+
+    // =========================================================================
+    // 3. DATA NORMALIZATION & PARSING ENGINE
+    // =========================================================================
+    function parseDDMMYYYY(str) {
+      if (str === null || str === undefined || str === '') return null;
+      if (typeof str === 'number' && str > 20000 && str < 100000) {
+        const utcDays = Math.floor(str - 25569);
+        const dObj = new Date(utcDays * 86400 * 1000);
+        return new Date(dObj.getUTCFullYear(), dObj.getUTCMonth(), dObj.getUTCDate());
+      }
+      const clean = String(str).trim().replace(/\.\d+$/, '');
+      const parts = clean.split(/[-/]/);
+      if (parts.length !== 3) return null;
+      if (parts[0].length === 4) {
+        const y = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10) - 1;
+        const d = parseInt(parts[2], 10);
+        if (isNaN(d) || isNaN(m) || isNaN(y)) return null;
+        return new Date(y, m, d);
+      }
+      const d = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10) - 1;
+      const y = parseInt(parts[2], 10);
+      if (isNaN(d) || isNaN(m) || isNaN(y)) return null;
+      return new Date(y, m, d);
+    }
+
+    function parseExcelNumeric(val) {
+      if (typeof val === 'number') return isNaN(val) ? 0 : val;
+      if (val === null || val === undefined) return 0;
+      let s = String(val).trim();
+      if (!s || s === '-') return 0;
+      if (s.includes(',') && s.includes('.')) {
+        if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+      } else if (s.includes(',')) {
+        const parts = s.split(',');
+        if (parts.length === 2 && parts[1].length <= 2) {
+          s = s.replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+      }
+      const num = parseFloat(s.replace(/[^\d.-]/g, ''));
+      return isNaN(num) ? 0 : num;
+    }
+
+    function formatIndonesianDate(dateObj) {
+      if (!dateObj || isNaN(dateObj.getTime())) return '30 November 2026';
+      const months = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      return `${dateObj.getDate()} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+    }
+
+    function extractDateFromFilename(fileName) {
+      if (!fileName) return null;
+      const monthMap = {
+        'januari': 0, 'jan': 0, 'january': 0,
+        'februari': 1, 'feb': 1, 'february': 1,
+        'maret': 2, 'mar': 2, 'march': 2,
+        'april': 3, 'apr': 3,
+        'mei': 4, 'may': 4,
+        'juni': 5, 'jun': 5, 'june': 5,
+        'juli': 6, 'jul': 6, 'july': 6,
+        'agustus': 7, 'agu': 7, 'agt': 7, 'aug': 7, 'august': 7,
+        'september': 8, 'sep': 8, 'sept': 8,
+        'oktober': 9, 'okt': 9, 'oct': 9, 'october': 9,
+        'november': 10, 'nov': 10,
+        'desember': 11, 'des': 11, 'dec': 11, 'december': 11
+      };
+      // Match patterns like "9 NOVEMBER 2026", "30_NOVEMBER_2026", "09-11-2026"
+      const textMatch = String(fileName).match(/(\d{1,2})[\s_-]+([A-Za-z]+)[\s_-]+(20\d{2})/);
+      if (textMatch) {
+        const day = parseInt(textMatch[1], 10);
+        const monthIdx = monthMap[textMatch[2].toLowerCase()];
+        const year = parseInt(textMatch[3], 10);
+        if (!isNaN(day) && monthIdx !== undefined && !isNaN(year)) {
+          return new Date(year, monthIdx, day);
+        }
+      }
+      const numMatch = String(fileName).match(/(\d{1,2})[-_/.](\d{1,2})[-_/.](20\d{2})/);
+      if (numMatch) {
+        const day = parseInt(numMatch[1], 10);
+        const monthIdx = parseInt(numMatch[2], 10) - 1;
+        const year = parseInt(numMatch[3], 10);
+        if (day >= 1 && day <= 31 && monthIdx >= 0 && monthIdx <= 11) {
+          return new Date(year, monthIdx, day);
+        }
+      }
+      return null;
+    }
+
+    function normalizeKrediturName(raw) {
+      const s = String(raw || '').trim();
+      if (s.includes('Dinas Kehutanan')) return 'Dinas Kehutanan Prov. Kalimantan Timur (Kemenhut)';
+      if (s.includes('LPDB-KUMKM') || s.includes('Lembaga Pengelolaan Dana Bergulir')) return 'Lembaga Pengelolaan Dana Bergulir (LPDB-KUMKM)';
+      if (s.includes('Direktorat Pengelolaan Kekayaan Negara')) return 'Direktorat Pengelolaan Kekayaan Negara (DJKN)';
+      if (s.includes('Bea dan Cukai') || s.includes('KPPBC')) return 'KPPBC Tipe Madya Pabean B Balikpapan (DJBC)';
+      if (s.includes('Sekretariat Daerah Kabupaten Paser')) return 'Sekretariat Daerah Kabupaten Paser';
+      if (s.includes('Kanujoso Djatiwibowo')) return 'RSUD dr. Kanujoso Djatiwibowo Balikpapan';
+      if (s.includes('BPJS Ketenagakerjaan')) return 'BPJS Ketenagakerjaan Cabang Balikpapan';
+      if (s.includes('Komisi Pemilihan Umum')) return 'Komisi Pemilihan Umum (KPU) Kota Balikpapan';
+      if (s.includes('Pos Dan Informatika') || s.includes('Pos dan Informatika')) return 'Ditjen Penyelenggaraan Pos dan Informatika';
+      return s || 'Instansi Lainnya';
+    }
+
+    function shortKrediturName(norm) {
+      const map = {
+        'Dinas Kehutanan Prov. Kalimantan Timur (Kemenhut)': 'Dinas Kehutanan Kaltim',
+        'Lembaga Pengelolaan Dana Bergulir (LPDB-KUMKM)': 'LPDB-KUMKM',
+        'Direktorat Pengelolaan Kekayaan Negara (DJKN)': 'Dit. Pengelolaan Kekayaan Negara',
+        'KPPBC Tipe Madya Pabean B Balikpapan (DJBC)': 'KPPBC TMP B Balikpapan (DJBC)',
+        'Sekretariat Daerah Kabupaten Paser': 'Setda Kabupaten Paser',
+        'RSUD dr. Kanujoso Djatiwibowo Balikpapan': 'RSUD dr. Kanujoso Djatiwibowo',
+        'BPJS Ketenagakerjaan Cabang Balikpapan': 'BPJS Ketenagakerjaan Balikpapan',
+        'Komisi Pemilihan Umum (KPU) Kota Balikpapan': 'KPU Kota Balikpapan',
+        'Ditjen Penyelenggaraan Pos dan Informatika': 'Ditjen Penyelenggaraan Pos & Inf.'
+      };
+      return map[norm] || norm;
+    }
+
+    function shortTahapDetail(tahap) {
+      const t = String(tahap || '').trim();
+      if (t.includes('Laporan Pemberitahuan Surat Paksa')) return 'Lap. Pemberitahuan SP (13.03)';
+      if (t.includes('Nota Dinas Penerbitan Surat Paksa')) return 'Nota Dinas Penerbitan SP';
+      if (t.includes('Surat Paksa (Formulir 9)')) return 'Surat Paksa (Formulir 9)';
+      if (t.includes('Pembatalan Permohonan Keringanan')) return 'Batal Permohonan Keringanan';
+      if (t.includes('SPPBS')) return 'SPPBS (Formulir 22)';
+      if (t.includes('SKPBN')) return 'SKPBN (Formulir 3)';
+      if (t.includes('Permintaan Pemblokiran')) return 'Permintaan Pemblokiran (10.21)';
+      if (t.includes('Panggilan')) return 'Panggilan (Form 06.01)';
+      if (t.includes('Penerimaan Pengurusan Piutang Negara')) return 'SP3N (Formulir 1)';
+      return t;
+    }
+
+    function groupTahapSummary(tahap) {
+      const t = String(tahap || '').trim();
+      if (t.includes('Laporan Pemberitahuan Surat Paksa') || t.includes('Surat Paksa (Formulir 9)')) {
+        return 'LAP SP (Pemberitahuan & SP)';
+      }
+      if (t.includes('Nota Dinas Penerbitan Surat Paksa')) {
+        return 'Surat Paksa (ND Penerbitan)';
+      }
+      if (t.includes('Panggilan') || t.includes('Penerimaan Pengurusan')) {
+        return 'SP3N / Panggilan';
+      }
+      if (t.includes('SPPBS')) {
+        return 'SPPBS';
+      }
+      return 'Lainnya (SKPBN/Blokir/Batal)';
+    }
+
+    function cleanDebiturName(name) {
+      const s = String(name || '').trim();
+      if (s.includes('Catarinanda')) return 'PT Catarinanda Sukses Gemilang & Ruddy Jananto';
+      if (s.includes('Nadhirun')) return 'N. Dany Mursyid';
+      return s;
+    }
+
+    function processRowsToBkpn(rowsArray) {
+      let maxDate = new Date(2026, 10, 30);
+      let foundMax = null;
+
+      rowsArray.forEach(r => {
+        const d1 = parseDDMMYYYY(r[8]);
+        const d2 = parseDDMMYYYY(r[10]);
+        [d1, d2].forEach(d => {
+          if (d && (!foundMax || d > foundMax)) foundMax = d;
+        });
+      });
+      if (foundMax) maxDate = foundMax;
+
+      const bkpnMap = new Map();
+
+      rowsArray.forEach((r, idx) => {
+        const status = String(r[5] || 'Aktif').trim();
+        if (status.toLowerCase() !== 'aktif') return;
+
+        const no = r[0] ?? (idx + 1);
+        const reg = String(r[1] || '').replace(/^:\s*/, '').trim();
+        const debiturRaw = String(r[4] || '').trim();
+        const key = `${no}__${reg}__${debiturRaw}`;
+
+        const tglSp3n = parseDDMMYYYY(r[10]);
+        let ageYears = 0;
+        if (tglSp3n) {
+          ageYears = (maxDate.getTime() - tglSp3n.getTime()) / (365.25 * 24 * 3600 * 1000);
+        }
+        let ageBucket = '<5';
+        if (ageYears > 10) ageBucket = '>10';
+        else if (ageYears >= 5) ageBucket = '5-10';
+
+        const currency = String(r[11] || '').toLowerCase().trim();
+        const saldo = parseExcelNumeric(r[14]);
+        const sp3nVal = parseExcelNumeric(r[12]);
+        const bayarVal = parseExcelNumeric(r[13]);
+
+        if (!bkpnMap.has(key)) {
+          const krediturNorm = normalizeKrediturName(r[3]);
+          bkpnMap.set(key, {
+            id: key,
+            no: no,
+            nomorRegister: reg || '-',
+            lembaga: String(r[2] || '').trim(),
+            krediturRaw: String(r[3] || '').trim(),
+            kreditur: krediturNorm,
+            krediturShort: shortKrediturName(krediturNorm),
+            debiturRaw: debiturRaw,
+            debitur: cleanDebiturName(debiturRaw),
+            status: status,
+            tahap: String(r[6] || '').trim(),
+            tahapShort: shortTahapDetail(r[6]),
+            tahapGroup: groupTahapSummary(r[6]),
+            nomorPengurusan: String(r[7] || '').trim(),
+            tanggalPengurusan: String(r[8] || '').trim(),
+            nomorSp3n: String(r[9] || '').trim(),
+            tanggalSp3n: String(r[10] || '').trim(),
+            ageYears: ageYears,
+            ageBucket: ageBucket,
+            saldoRp: 0,
+            saldoUsd: 0,
+            sp3nRp: 0,
+            sp3nUsd: 0,
+            pembayaranRp: 0
+          });
+        }
+
+        const item = bkpnMap.get(key);
+        const isUsd = currency.includes('dollar') || currency.includes('usd') || currency.includes('amerika') || currency === '$';
+        if (isUsd) {
+          item.saldoUsd += saldo;
+          item.sp3nUsd += sp3nVal;
+        } else {
+          item.saldoRp += saldo;
+          item.sp3nRp += sp3nVal;
+          item.pembayaranRp += bayarVal;
+        }
+      });
+
+      const list = Array.from(bkpnMap.values());
+      list.forEach(item => {
+        if (item.saldoRp < 50_000_000) item.sizeBucket = '<50Jt';
+        else if (item.saldoRp < 250_000_000) item.sizeBucket = '50-250Jt';
+        else if (item.saldoRp < 500_000_000) item.sizeBucket = '250-500Jt';
+        else if (item.saldoRp <= 1_000_000_000) item.sizeBucket = '500Jt-1M';
+        else item.sizeBucket = '>1M';
+      });
+
+      return { list, maxDate };
+    }
+
+    // =========================================================================
+    // 4. INDONESIAN NUMBER FORMATTING HELPERS
+    // =========================================================================
+    function formatRpExact(val) {
+      return 'Rp' + Number(val || 0).toLocaleString('id-ID', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatRpInteger(val) {
+      return 'Rp' + Math.round(Number(val || 0)).toLocaleString('id-ID');
+    }
+
+    function formatRpCompact(val) {
+      const n = Number(val || 0);
+      if (n >= 1_000_000_000) {
+        return 'Rp' + (n / 1_000_000_000).toLocaleString('id-ID', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }) + ' Miliar';
+      }
+      if (n >= 1_000_000) {
+        return 'Rp' + (n / 1_000_000).toLocaleString('id-ID', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }) + ' Juta';
+      }
+      return formatRpExact(n);
+    }
+
+    function formatRpShortM(val) {
+      const n = Number(val || 0);
+      if (n >= 1_000_000_000) {
+        return 'Rp' + (n / 1_000_000_000).toLocaleString('id-ID', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }) + ' M';
+      }
+      if (n >= 1_000_000) {
+        return 'Rp' + (n / 1_000_000).toLocaleString('id-ID', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }) + ' Jt';
+      }
+      return 'Rp' + n.toLocaleString('id-ID', { maximumFractionDigits: 0 });
+    }
+
+    function formatUsdExact(val) {
+      return 'USD ' + Number(val || 0).toLocaleString('id-ID', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatUsdCompact(val) {
+      const n = Number(val || 0);
+      if (n >= 1_000_000) {
+        return 'USD ' + (n / 1_000_000).toLocaleString('id-ID', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }) + ' Juta';
+      }
+      return formatUsdExact(n);
+    }
+
+    function formatPct(num, den) {
+      if (!den || den === 0) return '0,0%';
+      const pct = (num / den) * 100;
+      return pct.toLocaleString('id-ID', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1
+      }) + '%';
+    }
+
+    function formatPct2(num, den) {
+      if (!den || den === 0) return '0,00%';
+      const pct = (num / den) * 100;
+      return pct.toLocaleString('id-ID', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + '%';
+    }
+
+    // =========================================================================
+    // 5. FILTERING & DROPDOWN POPULATION
+    // =========================================================================
+    function populateFilterDropdowns(bkpnList) {
+      const krediturSelect = document.getElementById('filter-kreditur');
+      const tahapSelect = document.getElementById('filter-tahap');
+      if (!krediturSelect || !tahapSelect) return;
+
+      const curKred = krediturSelect.value;
+      const curTahap = tahapSelect.value;
+
+      const krediturCounts = {};
+      const tahapCounts = {};
+      bkpnList.forEach(b => {
+        krediturCounts[b.kreditur] = (krediturCounts[b.kreditur] || 0) + 1;
+        tahapCounts[b.tahapShort] = (tahapCounts[b.tahapShort] || 0) + 1;
+      });
+
+      const sortedKred = Object.keys(krediturCounts).sort((a, b) => krediturCounts[b] - krediturCounts[a]);
+      krediturSelect.innerHTML = `<option value="ALL">Semua Penyerah (${sortedKred.length})</option>` +
+        sortedKred.map(k => `<option value="${k}">${shortKrediturName(k)} (${krediturCounts[k]})</option>`).join('');
+
+      const sortedTahap = Object.keys(tahapCounts).sort((a, b) => tahapCounts[b] - tahapCounts[a]);
+      tahapSelect.innerHTML = `<option value="ALL">Semua Tahap Pengurusan</option>` +
+        sortedTahap.map(t => `<option value="${t}">${t} (${tahapCounts[t]})</option>`).join('');
+
+      if ([...krediturSelect.options].some(o => o.value === curKred)) krediturSelect.value = curKred;
+      if ([...tahapSelect.options].some(o => o.value === curTahap)) tahapSelect.value = curTahap;
+    }
+
+    function applyFilters() {
+      const searchEl = document.getElementById('filter-search');
+      const kredEl = document.getElementById('filter-kreditur');
+      const umurEl = document.getElementById('filter-umur');
+      const tahapEl = document.getElementById('filter-tahap');
+
+      const search = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const kred = kredEl ? kredEl.value : 'ALL';
+      const umur = umurEl ? umurEl.value : 'ALL';
+      const tahap = tahapEl ? tahapEl.value : 'ALL';
+
+      filteredBkpnList = activeDataset.filter(item => {
+        if (kred !== 'ALL' && item.kreditur !== kred) return false;
+        if (umur !== 'ALL' && item.ageBucket !== umur) return false;
+        if (tahap !== 'ALL' && item.tahapShort !== tahap) return false;
+        if (search) {
+          const hay = `${item.debiturRaw} ${item.nomorRegister} ${item.kreditur} ${item.tahap}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      const isFiltered = (search !== '' || kred !== 'ALL' || umur !== 'ALL' || tahap !== 'ALL');
+      const resetBtn = document.getElementById('btn-reset-filter');
+      const banner = document.getElementById('active-filter-banner');
+      if (isFiltered) {
+        if (resetBtn) {
+          resetBtn.classList.remove('hidden');
+          resetBtn.classList.add('flex');
+        }
+        if (banner) banner.classList.remove('hidden');
+        const activeTxt = document.getElementById('active-filter-text');
+        if (activeTxt) {
+          activeTxt.textContent = `Filter Aktif: Menampilkan ${filteredBkpnList.length} dari ${activeDataset.length} BKPN`;
+        }
+      } else {
+        if (resetBtn) {
+          resetBtn.classList.add('hidden');
+          resetBtn.classList.remove('flex');
+        }
+        if (banner) banner.classList.add('hidden');
+      }
+
+      renderDashboard(filteredBkpnList);
+    }
+
+    function resetFilters() {
+      const searchEl = document.getElementById('filter-search');
+      const kredEl = document.getElementById('filter-kreditur');
+      const umurEl = document.getElementById('filter-umur');
+      const tahapEl = document.getElementById('filter-tahap');
+      if (searchEl) searchEl.value = '';
+      if (kredEl) kredEl.value = 'ALL';
+      if (umurEl) umurEl.value = 'ALL';
+      if (tahapEl) tahapEl.value = 'ALL';
+      applyFilters();
+    }
+
+    function toggleTahapMode() {
+      tahapMode = (tahapMode === 'detail') ? 'group' : 'detail';
+      document.getElementById('btn-toggle-tahap-mode').textContent =
+        tahapMode === 'detail' ? 'Detail' : 'Kelompok';
+      renderDashboard(filteredBkpnList);
+    }
+
+    function toggleChartDMode() {
+      chartDMode = (chartDMode === 'penyerah') ? 'besaran' : 'penyerah';
+      renderDashboard(filteredBkpnList);
+    }
+
+    // =========================================================================
+    // 6. CORE DASHBOARD RENDERING (KPIs, CHARTS, TOP 5, BARS, INSIGHTS, SUMMARY)
+    // =========================================================================
+    function renderDashboard(data) {
+      const totalBkpn = data.length;
+      const totalRp = data.reduce((acc, d) => acc + d.saldoRp, 0);
+      const totalUsd = data.reduce((acc, d) => acc + d.saldoUsd, 0);
+      const uniqueKreditur = new Set(data.map(d => d.kreditur));
+      const usdCount = data.filter(d => d.saldoUsd > 0).length;
+      const rowCount = data.reduce((acc, d) => acc + (d.saldoRp > 0 ? 1 : 0) + (d.saldoUsd > 0 ? 1 : 0), 0);
+
+      document.getElementById('header-bkpn-badge').textContent = `${totalBkpn} BKPN Aktif`;
+      document.getElementById('kpi-total-bkpn').textContent = totalBkpn.toLocaleString('id-ID');
+      document.getElementById('kpi-bkpn-sub').textContent =
+        `${rowCount} rincian mata uang (${usdCount} BKPN valas)`;
+
+      document.getElementById('kpi-saldo-rp-short').textContent = formatRpCompact(totalRp);
+      document.getElementById('kpi-saldo-rp-exact').textContent = formatRpExact(totalRp);
+
+      document.getElementById('kpi-saldo-usd-short').textContent = formatUsdCompact(totalUsd);
+      document.getElementById('kpi-saldo-usd-exact').textContent =
+        totalUsd > 0 ? `${formatUsdExact(totalUsd)} (${usdCount} BKPN Valas)` : 'Tidak ada saldo USD';
+
+      document.getElementById('kpi-total-kreditur').textContent = uniqueKreditur.size;
+
+      const tahapMap = {};
+      data.forEach(d => {
+        const key = tahapMode === 'detail' ? d.tahapShort : d.tahapGroup;
+        tahapMap[key] = (tahapMap[key] || 0) + 1;
+      });
+      const sortedTahap = Object.entries(tahapMap).sort((a, b) => b[1] - a[1]);
+      if (sortedTahap.length > 0) {
+        const [topTahapName, topTahapCount] = sortedTahap[0];
+        const shortBadgeName = topTahapName.startsWith('Lap. Pemberitahuan SP')
+          ? 'LAP SP'
+          : (topTahapName.startsWith('LAP SP') ? 'LAP SP' : topTahapName);
+        document.getElementById('kpi-tahap-dominan').textContent =
+          `${shortBadgeName} ${topTahapCount} BKPN (${formatPct(topTahapCount, totalBkpn)})`;
+        document.getElementById('kpi-tahap-sub').textContent = topTahapName;
+      } else {
+        document.getElementById('kpi-tahap-dominan').textContent = '0 BKPN (0,0%)';
+        document.getElementById('kpi-tahap-sub').textContent = '-';
+      }
+
+      renderDonutCharts(data, totalBkpn, totalRp);
+      renderTop5Debitur(data, totalRp);
+      renderPenyerahBars(data, totalRp);
+      renderInsightsAndPriorities(data, totalBkpn, totalRp, totalUsd);
+      renderModalTables(data, totalBkpn, totalRp);
+    }
+
+    function renderDonutCharts(data, totalBkpn, totalRp) {
+      const ageKeys = ['<5', '5-10', '>10'];
+      const ageLabels = ['< 5 Tahun', '5 – 10 Tahun', '> 10 Tahun'];
+      const ageColors = ['#10B981', '#F5B81D', '#DC2626'];
+
+      const ageCounts = { '<5': 0, '5-10': 0, '>10': 0 };
+      const ageSaldoRp = { '<5': 0, '5-10': 0, '>10': 0 };
+      const ageUsd = { '<5': 0, '5-10': 0, '>10': 0 };
+
+      data.forEach(d => {
+        ageCounts[d.ageBucket] += 1;
+        ageSaldoRp[d.ageBucket] += d.saldoRp;
+        ageUsd[d.ageBucket] += d.saldoUsd;
+      });
+
+      // A. Umur Piutang (Jumlah BKPN)
+      document.getElementById('center-umur-bkpn').textContent = totalBkpn;
+      if (charts.umurBkpn) charts.umurBkpn.destroy();
+      charts.umurBkpn = new Chart(document.getElementById('chartUmurBkpn'), {
+        type: 'doughnut',
+        data: {
+          labels: ageLabels,
+          datasets: [{
+            data: [ageCounts['<5'], ageCounts['5-10'], ageCounts['>10']],
+            backgroundColor: ageColors,
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.label}: ${ctx.raw} BKPN (${formatPct(ctx.raw, totalBkpn)})`
+              }
+            }
+          }
+        }
+      });
+
+      document.getElementById('legend-umur-bkpn').innerHTML = ageKeys.map((k, i) => `
+        <div class="flex items-center justify-between gap-1.5 px-1.5 py-0.5 rounded">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${ageColors[i]}"></span>
+            <span class="font-semibold text-slate-700">${ageLabels[i]}</span>
+          </div>
+          <span class="font-bold text-kemenkeu-navy text-right">${ageCounts[k]} BKPN <span class="text-slate-500 font-semibold">(${formatPct(ageCounts[k], totalBkpn)})</span></span>
+        </div>
+      `).join('');
+
+      // B. Umur Piutang (Outstanding Rp + USD)
+      document.getElementById('center-umur-saldo').textContent = formatRpShortM(totalRp);
+      if (charts.umurSaldo) charts.umurSaldo.destroy();
+      charts.umurSaldo = new Chart(document.getElementById('chartUmurSaldo'), {
+        type: 'doughnut',
+        data: {
+          labels: ageLabels,
+          datasets: [{
+            data: [ageSaldoRp['<5'], ageSaldoRp['5-10'], ageSaldoRp['>10']],
+            backgroundColor: ageColors,
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const k = ageKeys[ctx.dataIndex];
+                  const usdNote = ageUsd[k] > 0 ? ` + ${formatUsdCompact(ageUsd[k])}` : '';
+                  return ` ${ctx.label}: ${formatRpShortM(ctx.raw)}${usdNote} (${formatPct(ctx.raw, totalRp)})`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      document.getElementById('legend-umur-saldo').innerHTML = ageKeys.map((k, i) => `
+        <div class="flex items-center justify-between gap-1.5 px-1.5 py-0.5 rounded">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${ageColors[i]}"></span>
+            <span class="font-semibold text-slate-700">${ageLabels[i]}</span>
+          </div>
+          <span class="font-bold text-kemenkeu-navy text-right">
+            ${formatRpShortM(ageSaldoRp[k])}${ageUsd[k] > 0 ? ` <span class="text-emerald-700 font-extrabold">+ ${formatUsdCompact(ageUsd[k])}</span>` : ''}
+            <span class="text-slate-500 font-semibold">(${formatPct(ageSaldoRp[k], totalRp)})</span>
+          </span>
+        </div>
+      `).join('');
+
+      // C. Tahap Pengurusan
+      document.getElementById('center-tahap-bkpn').textContent = totalBkpn;
+      const tahapCounts = {};
+      data.forEach(d => {
+        const k = d.tahapShort;
+        tahapCounts[k] = (tahapCounts[k] || 0) + 1;
+      });
+      const tahapSorted = Object.entries(tahapCounts).sort((a, b) => b[1] - a[1]);
+      const top3Tahap = tahapSorted.slice(0, 3);
+      const otherTahapCount = tahapSorted.slice(3).reduce((s, x) => s + x[1], 0);
+      const tahapChartItems = [...top3Tahap];
+      if (otherTahapCount > 0) {
+        tahapChartItems.push(['Lainnya (5 Tahap)', otherTahapCount]);
+      }
+
+      const tahapColors = ['#0B4F9F', '#F5B81D', '#38BDF8', '#DC2626'];
+      if (charts.tahap) charts.tahap.destroy();
+      charts.tahap = new Chart(document.getElementById('chartTahap'), {
+        type: 'doughnut',
+        data: {
+          labels: tahapChartItems.map(x => x[0]),
+          datasets: [{
+            data: tahapChartItems.map(x => x[1]),
+            backgroundColor: tahapColors,
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.label}: ${ctx.raw} BKPN (${formatPct(ctx.raw, totalBkpn)})`
+              }
+            }
+          }
+        }
+      });
+
+      document.getElementById('legend-tahap').innerHTML = tahapChartItems.map((item, i) => `
+        <div class="flex items-center justify-between gap-1 px-1 py-0.5 rounded hover:bg-white">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${tahapColors[i]}"></span>
+            <span class="font-semibold text-slate-700 truncate" title="${item[0]}">${item[0]}</span>
+          </div>
+          <span class="font-bold text-kemenkeu-navy shrink-0">${item[1]} (${formatPct(item[1], totalBkpn)})</span>
+        </div>
+      `).join('');
+
+      // D. Komposisi Penyerah Piutang OR Kategori Besaran Utang
+      if (charts.komposisiD) charts.komposisiD.destroy();
+
+      if (chartDMode === 'penyerah') {
+        document.getElementById('chart-d-title').innerHTML =
+          `D. Komposisi Penyerah<br/><span class="text-slate-600 font-semibold">(Outstanding Rp &amp; USD)</span>`;
+        document.getElementById('center-komposisi-d').textContent = formatRpShortM(totalRp);
+
+        const kredSaldo = {};
+        const kredUsd = {};
+        data.forEach(d => {
+          kredSaldo[d.kreditur] = (kredSaldo[d.kreditur] || 0) + d.saldoRp;
+          kredUsd[d.kreditur] = (kredUsd[d.kreditur] || 0) + d.saldoUsd;
+        });
+        const sortedKred = Object.entries(kredSaldo).sort((a, b) => b[1] - a[1]);
+        const top3K = sortedKred.slice(0, 3);
+        const otherK = sortedKred.slice(3).reduce((s, x) => s + x[1], 0);
+        const otherKUsd = sortedKred.slice(3).reduce((s, x) => s + (kredUsd[x[0]] || 0), 0);
+        const itemsD = top3K.map(([k, v]) => [shortKrediturName(k), v, k, kredUsd[k] || 0]);
+        if (otherK > 0) itemsD.push(['Lainnya (6 Instansi)', otherK, 'ALL', otherKUsd]);
+
+        const dColors = ['#062856', '#1D75D8', '#F5B81D', '#94A3B8'];
+        charts.komposisiD = new Chart(document.getElementById('chartKomposisiD'), {
+          type: 'doughnut',
+          data: {
+            labels: itemsD.map(x => x[0]),
+            datasets: [{
+              data: itemsD.map(x => x[1]),
+              backgroundColor: dColors,
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '62%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    const usdVal = itemsD[ctx.dataIndex][3] || 0;
+                    const usdTxt = usdVal > 0 ? ` + ${formatUsdCompact(usdVal)}` : '';
+                    return ` ${ctx.label}: ${formatRpShortM(ctx.raw)}${usdTxt} (${formatPct(ctx.raw, totalRp)})`;
+                  }
+                }
+              }
+            }
+          }
+        });
+
+        document.getElementById('legend-komposisi-d').innerHTML = itemsD.map((item, i) => `
+          <div class="flex items-center justify-between gap-1 px-1 py-0.5 rounded hover:bg-white">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${dColors[i]}"></span>
+              <span class="font-semibold text-slate-700 truncate" title="${item[0]}">${item[0]}</span>
+            </div>
+            <span class="font-bold text-kemenkeu-navy shrink-0">
+              ${formatRpShortM(item[1])}${item[3] > 0 ? ` <span class="text-emerald-700 font-extrabold">+ ${formatUsdCompact(item[3])}</span>` : ''} (${formatPct(item[1], totalRp)})
+            </span>
+          </div>
+        `).join('');
+      } else {
+        document.getElementById('chart-d-title').innerHTML =
+          `D. Besaran Utang<br/><span class="text-slate-600 font-semibold">(Jumlah BKPN)</span>`;
+        document.getElementById('center-komposisi-d').textContent = `${totalBkpn} BKPN`;
+
+        const buckets = [
+          { key: '<50Jt', label: '< Rp50 Juta', color: '#38BDF8' },
+          { key: '50-250Jt', label: 'Rp50 Jt – Rp250 Jt', color: '#0B4F9F' },
+          { key: '250-500Jt', label: 'Rp250 Jt – Rp500 Jt', color: '#94A3B8' },
+          { key: '500Jt-1M', label: 'Rp500 Jt – Rp1 M', color: '#F5B81D' },
+          { key: '>1M', label: '> Rp1 Miliar', color: '#DC2626' }
+        ];
+        const counts = buckets.map(b => data.filter(d => d.sizeBucket === b.key).length);
+
+        charts.komposisiD = new Chart(document.getElementById('chartKomposisiD'), {
+          type: 'doughnut',
+          data: {
+            labels: buckets.map(b => b.label),
+            datasets: [{
+              data: counts,
+              backgroundColor: buckets.map(b => b.color),
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '62%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ` ${ctx.label}: ${ctx.raw} BKPN (${formatPct(ctx.raw, totalBkpn)})`
+                }
+              }
+            }
+          }
+        });
+
+        document.getElementById('legend-komposisi-d').innerHTML = buckets.map((b, i) => `
+          <div class="flex items-center justify-between gap-1 px-1 py-0.5 rounded hover:bg-white">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${b.color}"></span>
+              <span class="font-semibold text-slate-700 truncate">${b.label}</span>
+            </div>
+            <span class="font-bold text-kemenkeu-navy shrink-0">${counts[i]} (${formatPct(counts[i], totalBkpn)})</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderTop5Debitur(data, totalRp) {
+      const debMap = new Map();
+      data.forEach(d => {
+        const k = d.debitur;
+        if (!debMap.has(k)) {
+          debMap.set(k, {
+            debitur: d.debitur,
+            debiturRaw: d.debiturRaw,
+            krediturShort: d.krediturShort,
+            saldoRp: 0,
+            saldoUsd: 0
+          });
+        }
+        const entry = debMap.get(k);
+        entry.saldoRp += d.saldoRp;
+        entry.saldoUsd += d.saldoUsd;
+      });
+
+      const top5 = Array.from(debMap.values())
+        .sort((a, b) => (b.saldoRp + b.saldoUsd * 15000) - (a.saldoRp + a.saldoUsd * 15000))
+        .slice(0, 5);
+
+      const rankStyles = [
+        'bg-gradient-to-b from-amber-300 to-amber-500 text-[#062856] ring-2 ring-amber-200',
+        'bg-gradient-to-b from-slate-200 to-slate-400 text-slate-900 ring-2 ring-slate-100',
+        'bg-gradient-to-b from-orange-300 to-amber-700 text-white ring-2 ring-orange-200',
+        'bg-kemenkeu-royal text-white',
+        'bg-kemenkeu-navy text-white'
+      ];
+
+      const container = document.getElementById('top5-debitur-list');
+      if (top5.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs text-slate-500 py-8">Tidak ada data debitur.</div>`;
+        return;
+      }
+
+      container.innerHTML = top5.map((d, idx) => `
+        <div class="bg-white/95 hover:bg-white rounded-xl p-2.5 border border-amber-300/80 shadow-sm transition flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center font-display font-extrabold text-sm shrink-0 shadow ${rankStyles[idx]}">
+            ${idx + 1}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="font-bold text-xs text-kemenkeu-navy leading-snug truncate" title="${d.debiturRaw}">
+              ${d.debitur}
+            </div>
+            <div class="font-display font-extrabold text-xs sm:text-[13px] text-slate-900 mt-0.5">
+              ${formatRpInteger(d.saldoRp)}
+              ${d.saldoUsd > 0 ? `<span class="block text-[11px] font-bold text-emerald-700">+ ${formatUsdExact(d.saldoUsd)}</span>` : ''}
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-slate-500 mt-0.5">
+              <span class="truncate">${d.krediturShort}</span>
+              <span class="font-bold text-amber-700 shrink-0">${formatPct(d.saldoRp, totalRp)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPenyerahBars(data, totalRp) {
+      const map = new Map();
+      data.forEach(d => {
+        if (!map.has(d.kreditur)) {
+          map.set(d.kreditur, {
+            kreditur: d.kreditur,
+            shortName: d.krediturShort,
+            bkpn: 0,
+            saldoRp: 0,
+            saldoUsd: 0
+          });
+        }
+        const entry = map.get(d.kreditur);
+        entry.bkpn += 1;
+        entry.saldoRp += d.saldoRp;
+        entry.saldoUsd += d.saldoUsd;
+      });
+
+      const sorted = Array.from(map.values()).sort((a, b) => b.saldoRp - a.saldoRp);
+      const maxSaldo = sorted.length > 0 ? sorted[0].saldoRp : 1;
+
+      const container = document.getElementById('penyerah-bars-container');
+      if (sorted.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs text-slate-500 py-8">Tidak ada data penyerah piutang.</div>`;
+        return;
+      }
+
+      container.innerHTML = sorted.map((item, idx) => {
+        const widthPct = maxSaldo > 0 ? Math.max((item.saldoRp / maxSaldo) * 100, 1.5) : 0;
+        const barColor = idx === 0
+          ? 'bg-gradient-to-r from-[#D99B00] to-[#F5B81D]'
+          : 'bg-gradient-to-r from-[#062856] to-[#1669C9]';
+        const usdSuffix = item.saldoUsd > 0 ? ` + ${formatUsdCompact(item.saldoUsd)}` : '';
+        return `
+          <div title="${item.kreditur} (${item.bkpn} BKPN | Kontribusi ${formatPct2(item.saldoRp, totalRp)}${item.saldoUsd > 0 ? ' | ' + formatUsdExact(item.saldoUsd) : ''})"
+            class="rounded-lg px-1.5 py-1 hover:bg-blue-50/80 transition">
+            <div class="flex items-center justify-between text-[11px] mb-1 gap-2">
+              <span class="font-semibold text-slate-700 truncate">
+                ${item.shortName} <span class="text-[10px] text-slate-400 font-normal">(${item.bkpn})</span>
+              </span>
+              <span class="font-bold text-kemenkeu-navy shrink-0">
+                ${formatRpCompact(item.saldoRp)}${usdSuffix ? `<span class="text-emerald-700 font-extrabold">${usdSuffix}</span>` : ''}
+              </span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full rounded-full ${barColor} transition-all duration-500" style="width: ${widthPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderInsightsAndPriorities(data, totalBkpn, totalRp, totalUsd) {
+      if (totalBkpn === 0) {
+        document.getElementById('insights-container').innerHTML =
+          `<div class="text-center text-xs text-slate-500 py-8">Belum ada data BKPN aktif. Klik <strong>Unggah .XLS/.XLSX</strong> atau <strong>Muat Data Bawaan</strong> untuk menampilkan analisis otomatis.</div>`;
+        document.getElementById('prioritas-container').innerHTML =
+          `<div class="text-center text-xs text-slate-500 py-8">Menunggu pemuatan database Excel Monas...</div>`;
+        document.getElementById('executive-summary-text').innerHTML =
+          `Data portofolio sedang kosong. Silakan unggah file Excel Monas (<code>.xls</code> / <code>.xlsx</code>) atau hubungkan folder OneDrive untuk menampilkan ringkasan eksekutif KPKNL Balikpapan secara otomatis.`;
+        return;
+      }
+
+      const under5Count = data.filter(d => d.ageBucket === '<5').length;
+      const over10List = data.filter(d => d.ageBucket === '>10');
+      const over10Saldo = over10List.reduce((s, d) => s + d.saldoRp, 0);
+
+      const lapSp13Count = data.filter(d => d.tahapShort === 'Lap. Pemberitahuan SP (13.03)').length;
+      const lapSpGroupCount = data.filter(d => d.tahapGroup === 'LAP SP (Pemberitahuan & SP)').length;
+
+      const kredMap = {};
+      const kredUsdMap = {};
+      data.forEach(d => {
+        kredMap[d.kreditur] = (kredMap[d.kreditur] || 0) + d.saldoRp;
+        kredUsdMap[d.kreditur] = (kredUsdMap[d.kreditur] || 0) + d.saldoUsd;
+      });
+      const sortedKred = Object.entries(kredMap).sort((a, b) => b[1] - a[1]);
+      const topKredName = sortedKred[0] ? shortKrediturName(sortedKred[0][0]) : '-';
+      const topKredSaldo = sortedKred[0] ? sortedKred[0][1] : 0;
+      const topKredUsd = sortedKred[0] ? (kredUsdMap[sortedKred[0][0]] || 0) : 0;
+
+      const debMap = {};
+      data.forEach(d => {
+        if (!debMap[d.debitur]) debMap[d.debitur] = { rp: 0, usd: 0 };
+        debMap[d.debitur].rp += d.saldoRp;
+        debMap[d.debitur].usd += d.saldoUsd;
+      });
+      const sortedDeb = Object.entries(debMap).sort((a, b) => (b[1].rp + b[1].usd * 15000) - (a[1].rp + a[1].usd * 15000));
+      const topDebName = sortedDeb[0] ? sortedDeb[0][0] : '-';
+      const topDebSaldo = sortedDeb[0] ? sortedDeb[0][1].rp : 0;
+      const topDebUsd = sortedDeb[0] ? sortedDeb[0][1].usd : 0;
+
+      const insights = [
+        `${formatPct(under5Count, totalBkpn)} BKPN (${under5Count} berkas) masih berumur kurang dari 5 tahun, menunjukkan mayoritas portofolio berada pada fase pengurusan aktif.`,
+        `${formatPct(lapSp13Count, totalBkpn)} BKPN (${lapSp13Count} berkas Lap. Pemberitahuan SP; total ${lapSpGroupCount} berkas / ${formatPct(lapSpGroupCount, totalBkpn)} kelompok SP) siap dipercepat ke tindakan lanjutan.`,
+        `Outstanding terkonsentrasi pada ${topKredName} sebesar ${formatRpCompact(topKredSaldo)}${topKredUsd > 0 ? ' + ' + formatUsdCompact(topKredUsd) : ''}, atau sekitar ${formatPct(topKredSaldo, totalRp)} dari total saldo Rupiah.`,
+        `${topDebName} merupakan debitur paling dominan dengan saldo ${formatRpCompact(topDebSaldo)} (${formatPct(topDebSaldo, totalRp)} Rp)${topDebUsd > 0 ? ' serta ' + formatUsdExact(topDebUsd) + ' (100% saldo USD)' : ''}.`,
+        `Terdapat ${over10List.length} BKPN berumur lebih dari 10 tahun dengan nilai outstanding mencapai ${formatRpCompact(over10Saldo)} (${formatPct(over10Saldo, totalRp)}).`
+      ];
+
+      document.getElementById('insights-container').innerHTML = insights.map((txt, idx) => `
+        <div class="flex items-start gap-2.5 bg-slate-50/90 hover:bg-blue-50/70 border border-slate-200/80 rounded-xl p-2.5 transition">
+          <span class="w-6 h-6 rounded-full bg-kemenkeu-royal text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+            ${idx + 1}
+          </span>
+          <p class="text-[11.5px] text-slate-700 leading-snug font-medium">${txt}</p>
+        </div>
+      `).join('');
+
+      const top3KredNames = sortedKred.slice(0, 3).map(x => shortKrediturName(x[0]));
+      const priorities = [
+        {
+          label: 'Prioritas 1',
+          text: `Penyelesaian kasus <strong>debitur nilai terbesar</strong> (${topDebName}: ${formatRpCompact(topDebSaldo)}${topDebUsd > 0 ? ' + ' + formatUsdExact(topDebUsd) : ''}) melalui pemblokiran, penyitaan, dan eksekusi jaminan.`
+        },
+        {
+          label: 'Prioritas 2',
+          text: `Percepatan tindakan lanjutan atas <strong>${lapSp13Count} BKPN</strong> (${formatPct(lapSp13Count, totalBkpn)}) pada tahap Laporan Pemberitahuan Surat Paksa (Form 13.03).`
+        },
+        {
+          label: 'Prioritas 3',
+          text: `Penanganan intensif <strong>${over10List.length} BKPN berumur lebih dari 10 tahun</strong> senilai ${formatRpCompact(over10Saldo)} (termasuk eksekusi lelang SPPBS & penelusuran aset).`
+        },
+        {
+          label: 'Prioritas 4',
+          text: `Penguatan koordinasi & rekonsiliasi data dengan penyerah utama: <strong>${top3KredNames.join(', ')}</strong>.`
+        }
+      ];
+
+      document.getElementById('prioritas-container').innerHTML = priorities.map(p => `
+        <div class="flex items-start gap-2.5 bg-white/95 border border-amber-200/90 rounded-xl p-2.5 shadow-sm">
+          <span class="bg-gradient-to-r from-[#B91C1C] to-[#DC2626] text-white font-display font-extrabold text-[10.5px] px-2.5 py-1 rounded-full shrink-0 tracking-wide shadow-sm">
+            ${p.label}
+          </span>
+          <p class="text-[11.5px] text-slate-800 leading-snug font-medium">${p.text}</p>
+        </div>
+      `).join('');
+
+      const dateStr = document.getElementById('header-date-text').textContent.replace('Per Posisi ', '');
+      const usdSummaryClause = totalUsd > 0
+        ? ` dan <strong class="text-amber-300">${formatUsdCompact(totalUsd)}</strong> (${formatUsdExact(totalUsd)})`
+        : '';
+      document.getElementById('executive-summary-text').innerHTML = `
+        Portofolio Piutang Negara KPKNL Balikpapan per <strong class="text-amber-300">${dateStr}</strong> terdiri dari
+        <strong class="text-amber-300">${totalBkpn} BKPN aktif</strong> pada <strong class="text-amber-300">${new Set(data.map(d => d.kreditur)).size} instansi penyerah</strong>
+        dengan total outstanding sebesar <strong class="text-amber-300">${formatRpCompact(totalRp)}</strong> (${formatRpExact(totalRp)})${usdSummaryClause}.
+        Portofolio sangat terkonsentrasi pada <strong class="text-amber-200">${topKredName}</strong> (${formatPct(topKredSaldo, totalRp)} Rp${topKredUsd > 0 ? ' & 100% USD' : ''})
+        serta debitur nilai terbesar <strong class="text-amber-200">${topDebName}</strong> (${formatPct(topDebSaldo, totalRp)} Rp).
+        Mayoritas BKPN masih berumur di bawah lima tahun (${formatPct(under5Count, totalBkpn)}), namun outstanding berumur di atas 10 tahun tetap signifikan (${formatRpCompact(over10Saldo)}) sehingga fokus pengurusan diarahkan pada akselerasi berkas tahap LAP SP (${lapSp13Count} BKPN), mitigasi risiko konsentrasi, dan penyelesaian debitur bernilai tinggi.
+      `;
+    }
+
+    function renderModalTables(data, totalBkpn, totalRp) {
+      document.getElementById('modal-bkpn-count').textContent = totalBkpn;
+
+      const map = new Map();
+      data.forEach(d => {
+        if (!map.has(d.kreditur)) {
+          map.set(d.kreditur, { kreditur: d.kreditur, bkpn: 0, saldoRp: 0, saldoUsd: 0 });
+        }
+        const e = map.get(d.kreditur);
+        e.bkpn += 1;
+        e.saldoRp += d.saldoRp;
+        e.saldoUsd += d.saldoUsd;
+      });
+      const sortedK = Array.from(map.values()).sort((a, b) => b.saldoRp - a.saldoRp);
+      const totalUsdAll = sortedK.reduce((s, x) => s + x.saldoUsd, 0);
+
+      document.getElementById('modal-tbody-penyerah').innerHTML = sortedK.map((item, idx) => `
+        <tr class="hover:bg-blue-50/60">
+          <td class="py-2 px-3 font-semibold text-slate-600">${idx + 1}</td>
+          <td class="py-2 px-3 font-bold text-kemenkeu-navy">${item.kreditur}</td>
+          <td class="py-2 px-3 text-center font-semibold">${item.bkpn}</td>
+          <td class="py-2 px-3 text-right font-mono font-semibold text-slate-800">${formatRpExact(item.saldoRp)}</td>
+          <td class="py-2 px-3 text-right font-mono font-semibold ${item.saldoUsd > 0 ? 'text-emerald-700' : 'text-slate-400'}">${item.saldoUsd > 0 ? formatUsdExact(item.saldoUsd) : '-'}</td>
+          <td class="py-2 px-3 text-right font-bold text-kemenkeu-royal">${formatPct2(item.saldoRp, totalRp)}</td>
+        </tr>
+      `).join('') + `
+        <tr class="bg-amber-100/80 font-extrabold text-kemenkeu-navy border-t-2 border-kemenkeu-navy">
+          <td class="py-2.5 px-3" colspan="2">TOTAL KESELURUHAN PORTOFOLIO</td>
+          <td class="py-2.5 px-3 text-center">${totalBkpn}</td>
+          <td class="py-2.5 px-3 text-right font-mono">${formatRpExact(totalRp)}</td>
+          <td class="py-2.5 px-3 text-right font-mono text-emerald-800">${totalUsdAll > 0 ? formatUsdExact(totalUsdAll) : '-'}</td>
+          <td class="py-2.5 px-3 text-right">100,00%</td>
+        </tr>
+      `;
+
+      const sortedBkpn = [...data].sort((a, b) => (b.saldoRp + b.saldoUsd * 15000) - (a.saldoRp + a.saldoUsd * 15000));
+      const sumBkpnRp = sortedBkpn.reduce((s, b) => s + b.saldoRp, 0);
+      const sumBkpnUsd = sortedBkpn.reduce((s, b) => s + b.saldoUsd, 0);
+      document.getElementById('modal-tbody-bkpn').innerHTML = sortedBkpn.map((b, i) => `
+        <tr class="hover:bg-blue-50/60 ${b.saldoUsd > 0 ? 'bg-emerald-50/40' : ''}">
+          <td class="py-2 px-2.5 text-slate-500 font-semibold">${i + 1}</td>
+          <td class="py-2 px-2.5 font-mono text-[11px] text-slate-700 whitespace-nowrap">${b.nomorRegister}</td>
+          <td class="py-2 px-2.5 font-bold text-kemenkeu-navy">${b.debiturRaw}</td>
+          <td class="py-2 px-2.5 text-slate-700">${b.krediturShort}</td>
+          <td class="py-2 px-2.5 whitespace-nowrap text-slate-600">${b.tanggalSp3n}</td>
+          <td class="py-2 px-2.5 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
+              b.ageBucket === '>10' ? 'bg-red-100 text-red-700' :
+              (b.ageBucket === '5-10' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700')
+            }">${b.ageBucket === '>10' ? '> 10 Thn' : (b.ageBucket === '5-10' ? '5–10 Thn' : '< 5 Thn')}</span>
+          </td>
+          <td class="py-2 px-2.5 text-slate-700">${b.tahapShort}</td>
+          <td class="py-2 px-2.5 text-right font-mono font-bold text-slate-900 whitespace-nowrap">
+            ${formatRpExact(b.saldoRp)}
+          </td>
+          <td class="py-2 px-2.5 text-right font-mono font-bold ${b.saldoUsd > 0 ? 'text-emerald-700' : 'text-slate-400'} whitespace-nowrap">
+            ${b.saldoUsd > 0 ? formatUsdExact(b.saldoUsd) : '-'}
+          </td>
+        </tr>
+      `).join('') + `
+        <tr class="bg-amber-100/80 font-extrabold text-kemenkeu-navy border-t-2 border-kemenkeu-navy">
+          <td class="py-2.5 px-2.5" colspan="7">TOTAL RINCIAN BKPN (${sortedBkpn.length} BERKAS)</td>
+          <td class="py-2.5 px-2.5 text-right font-mono whitespace-nowrap">${formatRpExact(sumBkpnRp)}</td>
+          <td class="py-2.5 px-2.5 text-right font-mono text-emerald-800 whitespace-nowrap">${sumBkpnUsd > 0 ? formatUsdExact(sumBkpnUsd) : '-'}</td>
+        </tr>
+      `;
+
+      const sizeGroups = [
+        { key: '<50Jt', label: '< Rp50 juta' },
+        { key: '50-250Jt', label: 'Rp50 juta s.d. Rp250 juta' },
+        { key: '250-500Jt', label: 'Rp250 juta s.d. Rp500 juta' },
+        { key: '500Jt-1M', label: 'Rp500 juta s.d. Rp1 miliar' },
+        { key: '>1M', label: '> Rp1 miliar' }
+      ];
+      document.getElementById('modal-tbody-besaran').innerHTML = sizeGroups.map(g => {
+        const subset = data.filter(d => d.sizeBucket === g.key);
+        const subRp = subset.reduce((s, d) => s + d.saldoRp, 0);
+        const subUsd = subset.reduce((s, d) => s + d.saldoUsd, 0);
+        return `
+          <tr class="hover:bg-blue-50/60">
+            <td class="py-2.5 px-3 font-bold text-kemenkeu-navy">${g.label}</td>
+            <td class="py-2.5 px-3 text-center font-bold">${subset.length} BKPN</td>
+            <td class="py-2.5 px-3 text-center font-semibold text-slate-600">${formatPct2(subset.length, totalBkpn)}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-semibold">${formatRpExact(subRp)}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-bold ${subUsd > 0 ? 'text-emerald-700' : 'text-slate-400'}">${subUsd > 0 ? formatUsdExact(subUsd) : '-'}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-kemenkeu-royal">${formatPct2(subRp, totalRp)}</td>
+          </tr>
+        `;
+      }).join('') + `
+        <tr class="bg-amber-100/80 font-extrabold text-kemenkeu-navy border-t-2 border-kemenkeu-navy">
+          <td class="py-2.5 px-3">TOTAL KESELURUHAN</td>
+          <td class="py-2.5 px-3 text-center">${totalBkpn} BKPN</td>
+          <td class="py-2.5 px-3 text-center">100,00%</td>
+          <td class="py-2.5 px-3 text-right font-mono">${formatRpExact(totalRp)}</td>
+          <td class="py-2.5 px-3 text-right font-mono text-emerald-800">${totalUsdAll > 0 ? formatUsdExact(totalUsdAll) : '-'}</td>
+          <td class="py-2.5 px-3 text-right">100,00%</td>
+        </tr>
+      `;
+    }
+
+    // =========================================================================
+    // 7. EXCEL FILE PARSER & LIVE SYNC ENGINE (.XLS / .XLSX)
+    // =========================================================================
+    function parseWorkbookBuffer(arrayBuffer, fileName) {
+      const workbook = XLSX.read(arrayBuffer, { type: 'array', cellDates: false });
+      const targetSheetName = workbook.SheetNames.includes('Task-Overview')
+        ? 'Task-Overview'
+        : workbook.SheetNames[0];
+      const sheet = workbook.Sheets[targetSheetName];
+      const jsonRows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+
+      let headerIdx = 0;
+      for (let i = 0; i < Math.min(15, jsonRows.length); i++) {
+        const rowStr = jsonRows[i].join(' ').toUpperCase();
+        if (rowStr.includes('NOMOR REGISTER') || rowStr.includes('DEBITUR')) {
+          headerIdx = i;
+          break;
+        }
+      }
+
+      const rawHeaders = jsonRows[headerIdx].map(h => String(h || '').trim().toUpperCase());
+      const normHeaders = rawHeaders.map(h => h.replace(/\s+/g, ''));
+
+      const findCol = (exactNorm, partialNorm) => {
+        if (exactNorm) {
+          const idxExact = normHeaders.findIndex(h => h === exactNorm);
+          if (idxExact >= 0) return idxExact;
+        }
+        if (partialNorm) {
+          const idxPart = normHeaders.findIndex(h => h.includes(partialNorm));
+          if (idxPart >= 0) return idxPart;
+        }
+        return -1;
+      };
+
+      const colIdx = {
+        no: findCol('NO', null),
+        reg: findCol('NOMORREGISTER', 'REGISTER'),
+        lembaga: findCol(null, 'LEMBAGA'),
+        kreditur: findCol('KREDITUR', 'KREDITUR'),
+        debitur: findCol('DEBITUR', 'DEBITUR'),
+        status: findCol('STATUS', 'STATUS'),
+        tahap: findCol(null, 'TAHAPPENGURUSAN'),
+        noPengurusan: findCol(null, 'NOMORPENGURUSAN'),
+        tglPengurusan: findCol(null, 'TANGGALPENGURUSAN'),
+        noSp3n: findCol('NOMORSP3N', 'NOMORSP3N'),
+        tglSp3n: findCol('TANGGALSP3N', 'TANGGALSP3N'),
+        mataUang: findCol('MATAUANG', 'MATAUANG'),
+        sp3n: findCol('SP3N', null),
+        pembayaran: findCol('PEMBAYARAN', 'PEMBAYARAN'),
+        saldo: findCol('SALDO', 'SALDO')
+      };
+
+      const isStandard21Col = rawHeaders.length >= 20 && rawHeaders.some(h => h.includes('ALAMAT'));
+
+      const extracted = [];
+      for (let i = headerIdx + 1; i < jsonRows.length; i++) {
+        const row = jsonRows[i];
+        if (!row || row.length === 0) continue;
+
+        const debIdx = colIdx.debitur >= 0 ? colIdx.debitur : (isStandard21Col ? 5 : 4);
+        const deb = row[debIdx];
+        if (!deb || String(deb).trim() === '') continue;
+
+        const statusIdx = colIdx.status >= 0 ? colIdx.status : (isStandard21Col ? 7 : 5);
+        const status = row[statusIdx];
+
+        const mataUangIdx = colIdx.mataUang >= 0 ? colIdx.mataUang : (isStandard21Col ? 15 : 11);
+        let mataUangVal = String(row[mataUangIdx] || '').trim();
+        if (!mataUangVal) {
+          const detectedCurr = row.find(cell => {
+            const c = String(cell || '').toLowerCase();
+            return c.includes('dollar') || c.includes('rupiah') || c === 'usd' || c === 'idr';
+          });
+          mataUangVal = detectedCurr ? String(detectedCurr).trim() : 'Rupiah Indonesia';
+        }
+
+        const sp3nIdx = colIdx.sp3n >= 0 ? colIdx.sp3n : (isStandard21Col ? 16 : 12);
+        const bayarIdx = colIdx.pembayaran >= 0 ? colIdx.pembayaran : (isStandard21Col ? 17 : 13);
+        const saldoIdx = colIdx.saldo >= 0 ? colIdx.saldo : (isStandard21Col ? 20 : 14);
+
+        extracted.push([
+          row[colIdx.no >= 0 ? colIdx.no : 0],
+          row[colIdx.reg >= 0 ? colIdx.reg : (isStandard21Col ? 2 : 1)],
+          row[colIdx.lembaga >= 0 ? colIdx.lembaga : (isStandard21Col ? 3 : 2)],
+          row[colIdx.kreditur >= 0 ? colIdx.kreditur : (isStandard21Col ? 4 : 3)],
+          deb,
+          status || 'Aktif',
+          row[colIdx.tahap >= 0 ? colIdx.tahap : (isStandard21Col ? 8 : 6)],
+          row[colIdx.noPengurusan >= 0 ? colIdx.noPengurusan : (isStandard21Col ? 9 : 7)],
+          row[colIdx.tglPengurusan >= 0 ? colIdx.tglPengurusan : (isStandard21Col ? 10 : 8)],
+          row[colIdx.noSp3n >= 0 ? colIdx.noSp3n : (isStandard21Col ? 13 : 9)],
+          row[colIdx.tglSp3n >= 0 ? colIdx.tglSp3n : (isStandard21Col ? 14 : 10)],
+          mataUangVal,
+          parseExcelNumeric(row[sp3nIdx]),
+          parseExcelNumeric(row[bayarIdx]),
+          parseExcelNumeric(row[saldoIdx])
+        ]);
+      }
+
+      if (extracted.length === 0) {
+        throw new Error('Tidak ditemukan baris data BKPN yang valid di file Excel.');
+      }
+
+      rawRecords = extracted;
+      const { list, maxDate } = processRowsToBkpn(rawRecords);
+      activeDataset = list;
+
+      const fileDate = extractDateFromFilename(fileName);
+      const effectiveDate = fileDate || maxDate;
+      const formattedDate = formatIndonesianDate(effectiveDate);
+      document.getElementById('header-date-text').textContent = `Per Posisi ${formattedDate}`;
+      document.getElementById('modal-subtitle').textContent = `Sumber Data: ${fileName} (Per Posisi ${formattedDate})`;
+      document.getElementById('db-source-label').textContent = fileName;
+      document.getElementById('fokus-title').textContent = `FOKUS PENGURUSAN ${effectiveDate.getFullYear() + 1}`;
+
+      populateFilterDropdowns(activeDataset);
+      resetFilters();
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          parseWorkbookBuffer(e.target.result, file.name);
+          updateDatabaseStatusBadge('File Excel Lokal', file.name, false);
+          showToast(`Berhasil memuat ${activeDataset.length} BKPN dari "${file.name}"`, 'success');
+        } catch (err) {
+          showToast(`Gagal membaca Excel: ${err.message}`, 'error');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    async function connectLiveExcel() {
+      if (!window.showOpenFilePicker) {
+        showToast('Browser tidak mendukung Live Sync langsung. Silakan gunakan tombol "Unggah .XLS/.XLSX" atau "Koneksi OneDrive".', 'warning');
+        document.getElementById('excel-file-input').click();
+        return;
+      }
+
+      try {
+        const [handle] = await window.showOpenFilePicker({
+          types: [{
+            description: 'File Excel Monas di Folder OneDrive (.xls, .xlsx)',
+            accept: {
+              'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'],
+              'application/vnd.ms-excel': ['.xls']
+            }
+          }],
+          multiple: false
+        });
+
+        if (cloudPollInterval) {
+          clearInterval(cloudPollInterval);
+          cloudPollInterval = null;
+        }
+
+        liveFileHandle = handle;
+        liveLastModified = 0;
+
+        const syncOnce = async (isInitial = false) => {
+          if (!liveFileHandle) return;
+          const file = await liveFileHandle.getFile();
+          if (file.lastModified !== liveLastModified) {
+            liveLastModified = file.lastModified;
+            const buffer = await file.arrayBuffer();
+            parseWorkbookBuffer(buffer, file.name);
+            updateDatabaseStatusBadge('OneDrive Lokal: Live Sync', file.name, true);
+            if (isInitial) {
+              showToast(`Live Sync OneDrive Lokal aktif dengan "${file.name}" (${activeDataset.length} BKPN). Dashboard otomatis terbarui saat file Excel disimpan!`, 'success');
+            } else {
+              showToast(`Sinkronisasi OneDrive terdeteksi! Dashboard diperbarui otomatis (${new Date().toLocaleTimeString('id-ID')}).`, 'success');
+            }
+          }
+        };
+
+        await syncOnce(true);
+        document.getElementById('btn-live-sync-text').textContent = 'Live Sync Aktif';
+
+        if (livePollInterval) clearInterval(livePollInterval);
+        livePollInterval = setInterval(() => {
+          syncOnce(false).catch(() => {});
+        }, 3000);
+
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          showToast('Live Sync dibatalkan atau terblokir. Gunakan tombol Unggah .XLS/.XLSX.', 'warning');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7B. MICROSOFT ONEDRIVE CLOUD & RELATIVE SIBLING AUTO-LOADER
+    // =========================================================================
+    function openOneDriveModal() {
+      document.getElementById('od-cloud-url').value = localStorage.getItem(STORAGE_KEYS.cloudUrl) || '';
+      document.getElementById('od-refresh-interval').value = localStorage.getItem(STORAGE_KEYS.cloudInterval) || '30000';
+      document.getElementById('od-relative-filename').value = localStorage.getItem(STORAGE_KEYS.relFilename) || 'Monas per 30 NOVEMBER 2026.xls';
+      const hasUrl = Boolean(localStorage.getItem(STORAGE_KEYS.cloudUrl));
+      document.getElementById('btn-od-disconnect').classList.toggle('hidden', !hasUrl);
+      document.getElementById('onedrive-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeOneDriveModal() {
+      document.getElementById('onedrive-modal').classList.add('hidden');
+    }
+
+    function buildOneDriveDirectUrls(rawUrl) {
+      const trimmed = rawUrl.trim();
+      const candidates = [];
+      if (trimmed.includes('graph.microsoft.com') || trimmed.includes('download=1')) {
+        candidates.push(trimmed);
+      }
+      if (trimmed.includes('sharepoint.com')) {
+        try {
+          const u = new URL(trimmed);
+          u.searchParams.set('download', '1');
+          candidates.push(u.toString());
+        } catch (_) {}
+      }
+      if (trimmed.includes('1drv.ms') || trimmed.includes('onedrive.live.com')) {
+        try {
+          const b64 = btoa(unescape(encodeURIComponent(trimmed)))
+            .replace(/=+$/, '')
+            .replace(/\//g, '_')
+            .replace(/\+/g, '-');
+          candidates.push(`https://api.onedrive.com/v1.0/shares/u!${b64}/root/content`);
+        } catch (_) {}
+        try {
+          const u = new URL(trimmed);
+          u.searchParams.set('download', '1');
+          candidates.push(u.toString());
+        } catch (_) {}
+      }
+      if (!candidates.includes(trimmed)) {
+        candidates.push(trimmed);
+      }
+      return candidates;
+    }
+
+    async function fetchOneDriveCloudExcel(rawUrl, silent = false) {
+      const urls = buildOneDriveDirectUrls(rawUrl);
+      let lastError = null;
+
+      for (const candidateUrl of urls) {
+        try {
+          const sep = candidateUrl.includes('?') ? '&' : '?';
+          const bustUrl = `${candidateUrl}${sep}_ts=${Date.now()}`;
+          const resp = await fetch(bustUrl, { mode: 'cors', cache: 'no-store' });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const buffer = await resp.arrayBuffer();
+          const headerBytes = new Uint8Array(buffer.slice(0, 4));
+          const isZip = headerBytes[0] === 0x50 && headerBytes[1] === 0x4B;
+          const isOle = headerBytes[0] === 0xD0 && headerBytes[1] === 0xCF;
+          if (!isZip && !isOle) {
+            throw new Error('Respons bukan file biner Excel (kemungkinan halaman login atau diblokir CORS).');
+          }
+
+          let labelName = 'OneDrive_Monas_Database.xlsx';
+          const disp = resp.headers.get('content-disposition');
+          if (disp && disp.includes('filename=')) {
+            const match = disp.match(/filename\*?=(?:UTF-8'')?["']?([^"';]+)["']?/i);
+            if (match && match[1]) labelName = decodeURIComponent(match[1]);
+          }
+
+          parseWorkbookBuffer(buffer, labelName);
+          updateDatabaseStatusBadge('OneDrive Cloud Link', labelName, true);
+          if (!silent) {
+            showToast(`Berhasil terhubung ke OneDrive Cloud! Memuat ${activeDataset.length} BKPN.`, 'success');
+          }
+          return true;
+        } catch (err) {
+          lastError = err;
+        }
+      }
+
+      if (!silent) {
+        showToast(
+          `Gagal menarik langsung dari URL OneDrive (${lastError ? lastError.message : 'CORS'}). Gunakan Mode 1 (Live Sync Folder OneDrive Lokal).`,
+          'warning'
+        );
+      }
+      return false;
+    }
+
+    async function connectOneDriveCloudLink() {
+      const url = document.getElementById('od-cloud-url').value.trim();
+      const intervalMs = parseInt(document.getElementById('od-refresh-interval').value, 10) || 0;
+      if (!url) {
+        showToast('Masukkan URL tautan berbagi OneDrive atau SharePoint terlebih dahulu.', 'warning');
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEYS.cloudUrl, url);
+      localStorage.setItem(STORAGE_KEYS.cloudInterval, String(intervalMs));
+
+      if (livePollInterval) {
+        clearInterval(livePollInterval);
+        livePollInterval = null;
+        document.getElementById('btn-live-sync-text').textContent = 'Live Sync Excel';
+      }
+
+      const ok = await fetchOneDriveCloudExcel(url, false);
+      if (ok) {
+        closeOneDriveModal();
+        if (cloudPollInterval) clearInterval(cloudPollInterval);
+        if (intervalMs > 0) {
+          cloudPollInterval = setInterval(() => {
+            fetchOneDriveCloudExcel(url, true).catch(() => {});
+          }, intervalMs);
+        }
+      }
+    }
+
+    function disconnectOneDriveCloud() {
+      localStorage.removeItem(STORAGE_KEYS.cloudUrl);
+      if (cloudPollInterval) {
+        clearInterval(cloudPollInterval);
+        cloudPollInterval = null;
+      }
+      document.getElementById('od-cloud-url').value = '';
+      document.getElementById('btn-od-disconnect').classList.add('hidden');
+      updateDatabaseStatusBadge('Database Bawaan (30 Nov 2026)', 'Monas per 30 NOVEMBER 2026.xls', false);
+      showToast('Koneksi OneDrive Cloud diputuskan.', 'info');
+    }
+
+    async function tryAutoDetectSiblingExcel() {
+      if (window.location.protocol === 'file:') return false;
+
+      const customRel = localStorage.getItem(STORAGE_KEYS.relFilename);
+      const candidates = [
+        customRel,
+        'Monas per 30 NOVEMBER 2026.xls',
+        'Monas per 30 NOVEMBER 2026.xlsx',
+        'Monas per 9 NOVEMBER 2026-1.xlsx'
+      ].filter(Boolean);
+
+      for (const fileName of candidates) {
+        try {
+          const resp = await fetch(`./${encodeURIComponent(fileName)}?_ts=${Date.now()}`, { cache: 'no-store' });
+          if (resp.ok) {
+            const buffer = await resp.arrayBuffer();
+            const hb = new Uint8Array(buffer.slice(0, 4));
+            if ((hb[0] === 0x50 && hb[1] === 0x4B) || (hb[0] === 0xD0 && hb[1] === 0xCF)) {
+              parseWorkbookBuffer(buffer, fileName);
+              updateDatabaseStatusBadge('SharePoint / Teams Folder (Auto)', fileName, true);
+              showToast(`Auto-Load berhasil: Membaca "${fileName}" dari folder yang sama.`, 'success');
+              return true;
+            }
+          }
+        } catch (_) {}
+      }
+      return false;
+    }
+
+    function saveRelativeFilenameSetting() {
+      const val = document.getElementById('od-relative-filename').value.trim();
+      if (val) {
+        localStorage.setItem(STORAGE_KEYS.relFilename, val);
+        tryAutoDetectSiblingExcel().then(ok => {
+          if (!ok) {
+            showToast(`Nama file "${val}" disimpan. Akan otomatis dimuat di SharePoint/MS Teams, atau klik "Hubungkan File OneDrive Lokal".`, 'info');
+          }
+        });
+      }
+    }
+
+    function exportDatabaseToXlsx() {
+      const headers = [
+        'NO', 'NOMOR REGISTER', 'LEMBAGA', 'KREDITUR', 'DEBITUR', 'STATUS',
+        'TAHAP PENGURUSAN TERAKHIR', 'NOMOR PENGURUSAN TERAKHIR', 'TANGGAL PENGURUSAN TERAKHIR',
+        'NOMOR SP3N', 'TANGGAL SP3N', 'MATAUANG', 'SP3N', 'PEMBAYARAN', 'SALDO'
+      ];
+      const sampleRow = [
+        [1, '2026 _ 05 _ 000001', '029 - Kementerian Kehutanan', 'Dinas Kehutanan Pemerintah Propinsi Kalimantan Timur (Kementerian Kehutanan)', 'Contoh Debitur (Hapus/Ganti Baris Ini)', 'Aktif', 'Surat Paksa (Formulir 9)', 'SP-01/PUPNC.19.00/2026', '01-12-2026', 'SP3N-001/PUPNC.19.02/2026', '01-05-2026', 'Rupiah Indonesia', 0, 0, 0]
+      ];
+      const rowsToExport = rawRecords.length > 0 ? rawRecords : sampleRow;
+      const aoa = [headers, ...rowsToExport];
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      ws['!cols'] = [
+        { wch: 5 }, { wch: 20 }, { wch: 34 }, { wch: 45 }, { wch: 38 },
+        { wch: 10 }, { wch: 42 }, { wch: 28 }, { wch: 16 }, { wch: 28 },
+        { wch: 15 }, { wch: 18 }, { wch: 18 }, { wch: 16 }, { wch: 18 }
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Task-Overview');
+      const targetName = rawRecords.length > 0
+        ? 'Export_Monas_KPKNL_Balikpapan.xlsx'
+        : 'Template_Kosong_Monas_KPKNL_Balikpapan.xlsx';
+      XLSX.writeFile(wb, targetName);
+      showToast(`File "${targetName}" berhasil diunduh.`, 'success');
+    }
+
+    // =========================================================================
+    // 8. MODAL TABLES & CSV EXPORT
+    // =========================================================================
+    function openTableModal(tab = 'penyerah') {
+      document.getElementById('data-modal').classList.remove('hidden');
+      switchModalTab(tab);
+    }
+
+    function closeTableModal() {
+      document.getElementById('data-modal').classList.add('hidden');
+    }
+
+    function switchModalTab(tab) {
+      currentModalTab = tab;
+      ['penyerah', 'bkpn', 'besaran'].forEach(t => {
+        const panel = document.getElementById(`modal-panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-kemenkeu-navy text-white';
+        } else {
+          panel.className = 'hidden';
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-white text-slate-700 border border-slate-300';
+        }
+      });
+    }
+
+    function exportFilteredCSV() {
+      const headers = ['No', 'Nomor Register', 'Penyerah Piutang', 'Debitur', 'Tanggal SP3N', 'Kategori Umur', 'Tahap Pengurusan', 'Saldo Rp', 'Saldo USD'];
+      const rows = filteredBkpnList.map((b, i) => [
+        i + 1,
+        `"${b.nomorRegister}"`,
+        `"${b.kreditur}"`,
+        `"${b.debiturRaw.replace(/"/g, '""')}"`,
+        `"${b.tanggalSp3n}"`,
+        `"${b.ageBucket}"`,
+        `"${b.tahap}"`,
+        b.saldoRp,
+        b.saldoUsd
+      ]);
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', 'Portofolio_Piutang_Negara_KPKNL_Balikpapan.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Data berhasil diekspor ke CSV.', 'success');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-700 border-emerald-500'
+        : (type === 'error' ? 'bg-rose-700 border-rose-500' : 'bg-slate-800 border-amber-400');
+      el.className = `${bg} text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border flex items-center gap-2.5 max-w-md transition-all duration-300`;
+      el.innerHTML = `<span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 4500);
+    }
+
+    function openClearDataModal() {
+      document.getElementById('clear-data-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeClearDataModal() {
+      document.getElementById('clear-data-modal').classList.add('hidden');
+    }
+
+    function confirmClearAllData() {
+      if (livePollInterval) {
+        clearInterval(livePollInterval);
+        livePollInterval = null;
+      }
+      if (cloudPollInterval) {
+        clearInterval(cloudPollInterval);
+        cloudPollInterval = null;
+      }
+      liveFileHandle = null;
+      liveLastModified = 0;
+      document.getElementById('btn-live-sync-text').textContent = 'Live Sync Excel';
+      const fileInput = document.getElementById('excel-file-input');
+      if (fileInput) fileInput.value = '';
+
+      rawRecords = [];
+      activeDataset = [];
+      filteredBkpnList = [];
+
+      document.getElementById('header-date-text').textContent = 'Belum Ada Data Dimuat';
+      document.getElementById('modal-subtitle').textContent = 'Sumber Data: Kosong (Silakan unggah file Excel Monas)';
+      updateDatabaseStatusBadge('Data Dikosongkan', 'Belum ada file dipilih', false);
+
+      populateFilterDropdowns(activeDataset);
+      resetFilters();
+      closeClearDataModal();
+      showToast('Seluruh data berhasil dikosongkan. Silakan unggah file Excel baru untuk menampilkan portofolio.', 'info');
+    }
+
+    function restoreDefaultMonasData() {
+      rawRecords = INITIAL_MONAS_DATA;
+      const { list, maxDate } = processRowsToBkpn(rawRecords);
+      activeDataset = list;
+      const formattedDate = formatIndonesianDate(maxDate);
+      document.getElementById('header-date-text').textContent = `Per Posisi ${formattedDate}`;
+      document.getElementById('modal-subtitle').textContent = `Sumber Data: Monas per 30 November 2026`;
+      document.getElementById('fokus-title').textContent = `FOKUS PENGURUSAN ${maxDate.getFullYear() + 1}`;
+      updateDatabaseStatusBadge('Database Bawaan (30 Nov 2026)', 'Monas per 30 NOVEMBER 2026.xls', false);
+      populateFilterDropdowns(activeDataset);
+      resetFilters();
+      closeClearDataModal();
+      showToast(`Data bawaan berhasil dimuat ulang (${activeDataset.length} BKPN).`, 'success');
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    // 9. INITIALIZATION ON WINDOW LOAD (ZERO-DATA / VAULT MODE)
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      rawRecords = [];
+      activeDataset = [];
+      filteredBkpnList = [];
+
+      document.getElementById('header-date-text').textContent = 'Belum Ada Data Dimuat';
+      document.getElementById('modal-subtitle').textContent = 'Sumber Data: Kosong (Silakan unggah file Excel Monas)';
+      updateDatabaseStatusBadge('Brankas Kosong (Siap Unggah)', 'Belum ada file Excel dimuat', false);
+      populateFilterDropdowns(activeDataset);
+      resetFilters();
+
+      // Auto-connect saved OneDrive Cloud Link or sibling Excel file in SharePoint/OneDrive folder
+      const savedCloudUrl = localStorage.getItem(STORAGE_KEYS.cloudUrl);
+      const savedInterval = parseInt(localStorage.getItem(STORAGE_KEYS.cloudInterval) || '30000', 10);
+      if (savedCloudUrl) {
+        const ok = await fetchOneDriveCloudExcel(savedCloudUrl, true);
+        if (ok && savedInterval > 0) {
+          cloudPollInterval = setInterval(() => {
+            fetchOneDriveCloudExcel(savedCloudUrl, true).catch(() => {});
+          }, savedInterval);
+        }
+      } else {
+        await tryAutoDetectSiblingExcel();
+      }
+    });
+  </script>
+</body>
+</html>
